@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOCKS — EXTENDED · Words, Expanded</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f0ebe1;
+    --paper-deep:#e7e1d4;
+    --ink:#1d1a16;
+    --ink-soft:#4d463c;
+    --ink-faint:#948b7c;
+    --red:#c73a22;
+    --hair:rgba(29,26,22,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo',sans-serif;
+    overflow:hidden;
+    cursor:crosshair;
+  }
+  /* paper grain */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:41;
+    background:radial-gradient(ellipse 120% 100% at 50% 40%, transparent 60%, rgba(29,26,22,.07));
+  }
+  #stage{position:fixed;inset:0;z-index:1;display:block}
+
+  .label{
+    font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-faint);font-weight:500;
+  }
+  .label b{color:var(--ink-soft);font-weight:600}
+
+  /* ── chrome ─────────────────────────────── */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:30;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px 38px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.28em;font-weight:600}
+  .brand .dots{display:grid;grid-template-columns:5px 5px;gap:3px}
+  .brand .dots i{width:5px;height:5px;border-radius:50%;background:var(--ink)}
+  .brand .dots i:nth-child(2){background:var(--red)}
+  .brand span{color:var(--ink)}
+  .brand em{font-style:normal;color:var(--ink-faint);font-weight:400}
+  .head-mid{display:flex;gap:14px;align-items:center}
+  .head-mid .sep{width:3px;height:3px;border-radius:50%;background:var(--ink-faint)}
+  .head-mid .accent{color:var(--red);font-weight:600}
+  .book-pill{
+    border:1px solid var(--hair);border-radius:999px;padding:10px 18px;
+    display:flex;gap:10px;align-items:center;background:rgba(240,235,225,.6);backdrop-filter:blur(4px);
+  }
+  .book-pill strong{font-size:13px;letter-spacing:.06em;font-weight:600}
+
+  .corner{position:fixed;z-index:30}
+  .corner .big{
+    font-family:'Fraunces',serif;font-size:22px;font-style:italic;font-weight:400;margin-top:7px;line-height:1;
+  }
+  #nowReading{top:100px;left:38px}
+  #particleCount{top:100px;right:38px;text-align:right}
+  #particleCount .big{font-family:'Archivo';font-size:14px;font-style:normal;font-weight:500;letter-spacing:.05em;color:var(--ink-soft)}
+  #stateBox{position:fixed;right:38px;top:168px;text-align:right;z-index:30}
+  #stateBox .big{font-size:10px;letter-spacing:.24em;font-weight:600;color:var(--ink-soft);margin-top:7px;font-family:'Archivo';font-style:normal}
+  #stateBox .big.reflow{color:var(--red)}
+
+  /* ── left column ────────────────────────── */
+  .left{
+    position:fixed;left:38px;top:158px;bottom:30px;
+    width:min(430px,38vw);z-index:20;
+    display:flex;flex-direction:column;
+  }
+  .kicker{display:flex;align-items:center;gap:9px;margin-bottom:18px}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
+  .kicker .label{color:var(--ink-soft)}
+  .kicker .label i{font-family:'Fraunces',serif;font-style:italic;text-transform:none;font-size:12px;letter-spacing:0}
+
+  h1{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(42px,4.6vw,64px);line-height:.96;letter-spacing:-.02em;
+    margin-bottom:18px;
+  }
+  h1 .red{color:var(--red);font-style:italic;font-weight:900}
+
+  .intro{
+    font-family:'Fraunces',serif;font-weight:300;
+    font-size:14.5px;line-height:1.6;color:var(--ink-soft);
+    max-width:42ch;margin-bottom:26px;
+  }
+
+  /* poem lines — set in caps, as in the book */
+  .poem{position:relative;flex:0 1 auto;min-height:84px;overflow-y:auto;
+    scrollbar-width:thin;scrollbar-color:var(--ink-faint) transparent}
+  #note{flex:none}
+  .poem-line{
+    font-family:'Archivo',sans-serif;font-weight:500;font-size:12.5px;
+    line-height:2.1;letter-spacing:.06em;
+    color:var(--ink-soft);width:fit-content;max-width:100%;
+    position:relative;padding-right:14px;
+    opacity:0;transform:translateY(10px);
+  }
+  .poem-line.in{animation:lineIn .7s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes lineIn{to{opacity:1;transform:none}}
+  /* clickable words */
+  .hot{
+    cursor:pointer;border-bottom:1px dotted rgba(29,26,22,.35);
+    transition:color .25s,border-color .25s;
+  }
+  .hot:hover{color:var(--ink);border-bottom-style:solid;border-color:var(--ink-faint)}
+  .hot.active{color:var(--red);border-bottom:1px solid rgba(199,58,34,.45)}
+  /* hoverable letters — each glyph is matter */
+  .lt{display:inline-block;transition:transform .16s cubic-bezier(.2,.7,.2,1),color .16s;cursor:crosshair}
+  .lt:hover{transform:scale(1.5);color:var(--ink)}
+  .hot .lt{cursor:pointer}
+
+  /* expansion note */
+  #note{
+    margin-top:20px;padding-top:14px;border-top:1px solid var(--hair);
+    min-height:76px;
+  }
+  #note .label{margin-bottom:8px;display:block}
+  #noteText{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:300;
+    font-size:14.5px;line-height:1.6;color:var(--ink-soft);max-width:42ch;
+    opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s;
+  }
+  #noteText.show{opacity:1;transform:none}
+
+  /* ── poem selector ──────────────────────── */
+  .selector{
+    position:fixed;right:38px;bottom:34px;z-index:30;
+    display:flex;flex-direction:column;align-items:flex-end;gap:12px;
+  }
+  .chips{display:flex;gap:8px}
+  .chip{
+    font-family:'Fraunces',serif;font-weight:400;font-style:italic;font-size:14.5px;
+    padding:0 18px;height:46px;border-radius:9px;border:1px solid var(--hair);
+    background:rgba(240,235,225,.75);color:var(--ink-soft);cursor:pointer;
+    transition:all .25s;display:flex;align-items:center;justify-content:center;
+    backdrop-filter:blur(4px);
+  }
+  .chip:hover{border-color:var(--ink-faint);transform:translateY(-3px)}
+  .chip.on{background:var(--red);border-color:var(--red);color:#f6f1e7;box-shadow:0 10px 24px -8px rgba(199,58,34,.5)}
+  .chip.nav{width:46px;padding:0;font-family:'Archivo';font-style:normal;font-size:15px}
+  .chip.idx b{font-family:'Archivo';font-style:normal;font-size:9.5px;letter-spacing:.14em;
+    color:var(--ink-faint);font-weight:600;margin-right:9px}
+
+  /* ── index overlay ──────────────────────── */
+  #indexOv{
+    position:fixed;inset:0;z-index:60;overflow-y:auto;
+    background:rgba(240,235,225,.96);backdrop-filter:blur(10px);
+    padding:90px 7vw 80px;
+    opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;
+  }
+  #indexOv.show{opacity:1;visibility:visible}
+  #indexClose{
+    position:fixed;top:24px;right:34px;background:none;border:1px solid var(--hair);
+    border-radius:50%;width:44px;height:44px;font-size:15px;color:var(--ink-soft);
+    cursor:pointer;transition:all .3s;z-index:61;
+  }
+  #indexClose:hover{border-color:var(--red);color:var(--red);transform:rotate(90deg)}
+  .idx-head h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:clamp(34px,4vw,52px);
+    letter-spacing:-.02em;margin:10px 0 36px;
+  }
+  .idx-head h2 em{color:var(--red);font-weight:900}
+  #indexGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:0 30px}
+  .idx-item{
+    display:flex;gap:11px;align-items:baseline;padding:8px 4px;text-align:left;
+    background:none;border:none;border-bottom:1px solid rgba(29,26,22,.07);cursor:pointer;
+    font-family:'Fraunces',serif;font-style:italic;font-size:16.5px;color:var(--ink-soft);
+    transition:color .2s;
+  }
+  .idx-item b{font-family:'Archivo';font-style:normal;font-size:9px;letter-spacing:.12em;
+    color:var(--ink-faint);font-weight:500;min-width:28px}
+  .idx-item:hover,.idx-item.on{color:var(--red)}
+  .idx-item.on b{color:var(--red)}
+
+  /* swap-your-poems hint */
+  .credit{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);z-index:30}
+
+  @media (max-width:980px){
+    body{overflow-y:auto;overflow-x:hidden}
+    #stage{position:fixed}
+    .left{position:relative;left:auto;top:auto;bottom:auto;
+      width:auto;margin:44vh 24px 150px;z-index:20}
+    h1{font-size:42px}
+    #nowReading{top:84px;left:24px}
+    #particleCount{top:84px;right:24px}
+    #stateBox{display:none}
+    header{padding:22px 24px}
+    .head-mid{display:none}
+    .book-pill{display:none}
+    .credit{display:none}
+    .selector{right:0;left:0;bottom:0;align-items:center;
+      padding:16px 0 18px;gap:9px;
+      background:linear-gradient(to top, var(--paper) 78%, transparent)}
+    .chip{height:44px}
+    .chip.nav{width:42px}
+    .poem{max-height:none;overflow:visible}
+    #indexOv{padding:80px 24px 60px}
+    #indexClose{top:18px;right:18px}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stage"></canvas>
+
+<header>
+  <div class="brand">
+    <span class="dots"><i></i><i></i><i></i><i></i></span>
+    <span>BLOCKS</span><em>EXTENDED</em>
+  </div>
+  <div class="head-mid label">
+    <span>FROM THE BOOK <b>BLOCKS</b></span><span class="sep"></span>
+    <span>WORDS, EXPANDED</span><span class="sep"></span>
+    <span class="accent" id="poemNo">POEM Nº1</span>
+  </div>
+  <div class="book-pill">
+    <span class="label">EDITION</span><strong>Nº 001</strong>
+  </div>
+</header>
+
+<div class="corner" id="nowReading">
+  <div class="label">Now reading</div>
+  <div class="big" id="nowWord">stack</div>
+</div>
+
+<div class="corner" id="particleCount">
+  <div class="label">Grains of ink</div>
+  <div class="big" id="countVal">0</div>
+</div>
+
+<section class="left">
+  <div class="kicker">
+    <span class="dot"></span>
+    <span class="label">A living poem — <i>Blocks</i>, expansion <span id="expNo">Nº1</span></span>
+  </div>
+  <h1>Words are<br><span class="red">blocks.</span></h1>
+  <p class="intro">
+    Every poem in <em>Blocks</em> is sampled into thousands of grains of ink.
+    Click any underlined word — the matter reflows into it, and the idea
+    opens below. Carve the glyph with your cursor; lift your hand, and it heals.
+  </p>
+  <div class="poem" id="poemBox"></div>
+  <div id="note">
+    <span class="label">Expansion — <b id="noteWord" style="font-family:'Fraunces',serif;font-style:italic;text-transform:none;letter-spacing:0;font-size:12px;color:var(--red)">—</b></span>
+    <p id="noteText"></p>
+  </div>
+</section>
+
+<div id="stateBox" class="corner">
+  <div class="label">State</div>
+  <div class="big" id="stateVal">SETTLING</div>
+</div>
+
+<div class="selector">
+  <span class="label">Choose a poem</span>
+  <div class="chips">
+    <button class="chip nav" id="prevBtn" title="Previous poem">←</button>
+    <button class="chip idx" id="indexBtn"><b>INDEX</b><i>choose a block</i></button>
+    <button class="chip nav" id="nextBtn" title="Next poem">→</button>
+  </div>
+</div>
+
+<div id="indexOv">
+  <button id="indexClose">✕</button>
+  <div class="idx-head">
+    <span class="label">BLOCKS · MIGUEL FERRAZ GUEDES · INDEX OF POEMS</span>
+    <h2>Choose a <em>block.</em></h2>
+  </div>
+  <div id="indexGrid"></div>
+</div>
+
+<div class="credit label">BLOCKS · POEMS BY MIGUEL FERRAZ GUEDES · SET IN LIVING TYPE</div>
+
+<script src="poems.js"></script>
+<script>
+/* ═══ ink-grain particle engine ═══════════════════════════════ */
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+let W=0, H=0, DPR=Math.min(devicePixelRatio||1, 2);
+
+function resize(){
+  W = innerWidth; H = innerHeight;
+  canvas.width = W*DPR; canvas.height = H*DPR;
+  canvas.style.width = W+'px'; canvas.style.height = H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+resize(); addEventListener('resize', ()=>{resize(); setWord(currentWord,true);});
+
+/* sample a word into target points */
+const off = document.createElement('canvas');
+const octx = off.getContext('2d', {willReadFrequently:true});
+
+function sampleWord(word){
+  const ow = 1200, oh = 640;
+  off.width = ow; off.height = oh;
+  octx.clearRect(0,0,ow,oh);
+  octx.fillStyle = '#000';
+  // fit font size to actual measured word width (single letters go huge)
+  let fs = word.length===1 ? 560 : 460;
+  octx.font = `600 ${fs}px Fraunces, Georgia, serif`;
+  const mw = octx.measureText(word).width;
+  if(mw > ow*0.94){ fs = fs * (ow*0.94)/mw; octx.font = `600 ${fs}px Fraunces, Georgia, serif`; }
+  octx.textAlign='center'; octx.textBaseline='middle';
+  octx.fillText(word, ow/2, oh/2 + fs*0.03);
+  const data = octx.getImageData(0,0,ow,oh).data;
+  const pts = [];
+  const step = 3;
+  for(let y=0;y<oh;y+=step){
+    for(let x=0;x<ow;x+=step){
+      if(data[(y*ow+x)*4+3] > 128){
+        pts.push([x/ow, y/oh]);
+      }
+    }
+  }
+  return pts;
+}
+
+/* particle pool */
+const MAXP = 26000;
+const px=new Float32Array(MAXP), py=new Float32Array(MAXP),
+      vx=new Float32Array(MAXP), vy=new Float32Array(MAXP),
+      tx=new Float32Array(MAXP), ty=new Float32Array(MAXP),
+      ang=new Float32Array(MAXP), len=new Float32Array(MAXP),
+      spd=new Float32Array(MAXP);
+const isRed=new Uint8Array(MAXP);
+let liveN = 0;
+
+for(let i=0;i<MAXP;i++){
+  px[i]=Math.random()*innerWidth; py[i]=Math.random()*innerHeight;
+  ang[i]=Math.random()*Math.PI*2;
+  len[i]=2.6+Math.random()*4.2;
+  spd[i]=0.055+Math.random()*0.05;
+  isRed[i]=Math.random()<0.012?1:0;
+}
+
+let currentWord='';
+let reflowTimer=null;
+
+function glyphFrame(){
+  // area where glyph lives: right side on wide screens, top on small
+  const wide = W>980;
+  const gx = wide? W*0.42 : W*0.03;
+  const gw = wide? W*0.56 : W*0.94;
+  const gy = wide? H*0.14 : H*0.13;
+  const gh = wide? H*0.72 : H*0.28;
+  return {gx,gy,gw,gh};
+}
+
+function setWord(word, silent){
+  if(!word) return;
+  currentWord = word;
+  const pts = sampleWord(word);
+  const {gx,gy,gw,gh} = glyphFrame();
+  // scale to fit frame preserving aspect (source is 1200x640)
+  const asp = 1200/640;
+  let dw = gw*0.94, dh = dw/asp;
+  if(dh>gh){ dh=gh; dw=dh*asp; }
+  const ox = gx+(gw-dw)/2, oy = gy+(gh-dh)/2;
+
+  liveN = Math.min(pts.length, MAXP);
+  // shuffle-lite assignment for organic reflow
+  for(let i=0;i<liveN;i++){
+    const p = pts[(i*7919)%pts.length];
+    tx[i] = ox + p[0]*dw + (Math.random()-0.5)*2;
+    ty[i] = oy + p[1]*dh + (Math.random()-0.5)*2;
+  }
+  document.getElementById('nowWord').textContent = word;
+  animateCount(liveN);
+  if(!silent){
+    setState('REFLOWING', true);
+    clearTimeout(reflowTimer);
+    reflowTimer = setTimeout(()=>setState('SETTLING'), 1400);
+  }
+}
+
+/* mouse carve */
+let mx=-9999, my=-9999, mActive=false;
+addEventListener('pointermove', e=>{
+  mx=e.clientX; my=e.clientY; mActive=true;
+  const {gx,gy,gw,gh}=glyphFrame();
+  if(mx>gx&&mx<gx+gw&&my>gy&&my<gy+gh){ if(stateVal.textContent==='SETTLING') setState('CARVING'); }
+  else if(stateVal.textContent==='CARVING') setState('SETTLING');
+});
+addEventListener('pointerleave', ()=>{mActive=false; mx=my=-9999;});
+
+const stateVal = document.getElementById('stateVal');
+function setState(s, red){
+  stateVal.textContent = s;
+  stateVal.classList.toggle('reflow', !!red);
+}
+
+/* count animation */
+let countAnim=null;
+function animateCount(target){
+  const el=document.getElementById('countVal');
+  const start=parseInt(el.textContent.replace(/\D/g,''))||0;
+  const t0=performance.now();
+  cancelAnimationFrame(countAnim);
+  (function tick(t){
+    const k=Math.min(1,(t-t0)/900);
+    const e=1-Math.pow(1-k,3);
+    el.textContent = Math.round(start+(target-start)*e).toLocaleString('en-US');
+    if(k<1) countAnim=requestAnimationFrame(tick);
+  })(t0);
+}
+
+/* main loop — batched line-segment ink strokes */
+const INK='rgba(30,26,20,0.82)', RED='rgba(199,58,34,0.85)';
+function frame(t){
+  ctx.clearRect(0,0,W,H);
+  const carveR = 92, carveR2 = carveR*carveR;
+  const wob = t*0.00045;
+
+  for(let pass=0; pass<2; pass++){
+    ctx.beginPath();
+    for(let i=0;i<liveN;i++){
+      if(isRed[i]!==pass) continue;
+      // spring to target
+      let dx = tx[i]-px[i], dy = ty[i]-py[i];
+      vx[i] += dx*spd[i]; vy[i] += dy*spd[i];
+      // carve repulsion
+      const mdx = px[i]-mx, mdy = py[i]-my;
+      const d2 = mdx*mdx+mdy*mdy;
+      if(d2 < carveR2){
+        const d = Math.sqrt(d2)||1;
+        const f = (1-d/carveR)*9;
+        vx[i] += mdx/d*f; vy[i] += mdy/d*f;
+      }
+      vx[i]*=0.82; vy[i]*=0.82;
+      px[i]+=vx[i]; py[i]+=vy[i];
+      // ink dash: angle follows velocity a little + personal grain
+      const a = ang[i] + Math.sin(wob+i*0.37)*0.25 + Math.atan2(vy[i],vx[i])*0.12;
+      const l = len[i]*0.5;
+      const ca=Math.cos(a)*l, sa=Math.sin(a)*l;
+      ctx.moveTo(px[i]-ca, py[i]-sa);
+      ctx.lineTo(px[i]+ca, py[i]+sa);
+    }
+    ctx.strokeStyle = pass? RED : INK;
+    ctx.lineWidth = pass? 1.3 : 1.25;
+    ctx.stroke();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ═══ UI wiring ═══════════════════════════════════════════════ */
+const poemBox=document.getElementById('poemBox');
+const noteText=document.getElementById('noteText');
+const noteWord=document.getElementById('noteWord');
+const indexOv=document.getElementById('indexOv');
+const indexGrid=document.getElementById('indexGrid');
+const indexBtn=document.getElementById('indexBtn');
+let poemIdx=0;
+
+POEMS.forEach((p,i)=>{
+  const b=document.createElement('button');
+  b.className='idx-item';
+  b.innerHTML='<b>Nº'+(i+1)+'</b>'+p.title;
+  b.onclick=()=>{indexOv.classList.remove('show');loadPoem(i);};
+  indexGrid.appendChild(b);
+});
+indexBtn.onclick=()=>indexOv.classList.add('show');
+document.getElementById('indexClose').onclick=()=>indexOv.classList.remove('show');
+document.getElementById('prevBtn').onclick=()=>loadPoem((poemIdx+POEMS.length-1)%POEMS.length);
+document.getElementById('nextBtn').onclick=()=>loadPoem((poemIdx+1)%POEMS.length);
+addEventListener('keydown',e=>{
+  if(e.key==='Escape')indexOv.classList.remove('show');
+  if(e.key==='ArrowLeft')document.getElementById('prevBtn').click();
+  if(e.key==='ArrowRight')document.getElementById('nextBtn').click();
+});
+
+function loadPoem(i){
+  poemIdx=i;
+  if(typeof lastChosen!=='undefined') lastChosen=null;
+  const p=POEMS[i];
+  document.getElementById('poemNo').textContent='POEM Nº'+(i+1);
+  document.getElementById('expNo').textContent='Nº'+(i+1);
+  indexBtn.innerHTML='<b>Nº'+(i+1)+'</b><i>'+p.title+'</i>';
+  [...indexGrid.children].forEach((c,j)=>c.classList.toggle('on', j===i));
+  poemBox.innerHTML='';
+  noteWord.textContent='—';
+  noteText.classList.remove('show');
+  setTimeout(()=>{
+    noteText.textContent='Click any underlined word — the ink will reform around it, and its idea will open here.';
+    noteText.classList.add('show');
+  },200);
+  p.lines.forEach((ln,j)=>{
+    const el=document.createElement('div');
+    el.className='poem-line';
+    el.innerHTML = ln.split(/(\s+)/).map(tok=>{
+      if(!tok || /^\s+$/.test(tok)) return tok;
+      const clean=tok.replace(/^[^\w']+|[^\w']+$/g,'').toLowerCase();
+      const lettered=tok.replace(/[A-Za-zÀ-ÿ0-9]/g, ch=>`<span class="lt">${ch}</span>`);
+      if(clean && Object.prototype.hasOwnProperty.call(p.words,clean)){
+        return `<span class="hot" data-w="${clean}">${lettered}</span>`;
+      }
+      return lettered;
+    }).join('');
+    el.style.animationDelay=(j*0.07)+'s';
+    requestAnimationFrame(()=>el.classList.add('in'));
+    poemBox.appendChild(el);
+  });
+  setWord(p.title);
+}
+
+/* hover a letter → the ink zooms into that single glyph */
+let lastChosen=null, hoverT=0;
+poemBox.addEventListener('pointerover', e=>{
+  const lt=e.target.closest('.lt');
+  if(!lt) return;
+  const now=performance.now();
+  if(now-hoverT<90) return;
+  hoverT=now;
+  setWord(lt.textContent.toUpperCase(), false);
+});
+poemBox.addEventListener('pointerleave', ()=>{
+  /* lift your hand and the poem heals back to its chosen word */
+  setWord(lastChosen || POEMS[poemIdx].title, false);
+});
+
+poemBox.addEventListener('click', e=>{
+  const hot=e.target.closest('.hot');
+  if(!hot) return;
+  activateWord(hot.dataset.w, hot);
+});
+
+function activateWord(w, el){
+  const p=POEMS[poemIdx];
+  poemBox.querySelectorAll('.hot.active').forEach(h=>h.classList.remove('active'));
+  el.classList.add('active');
+  noteText.classList.remove('show');
+  setTimeout(()=>{
+    noteWord.textContent=w;
+    noteText.textContent=p.words[w];
+    noteText.classList.add('show');
+  },160);
+  lastChosen=w.replace(/'s$/,'');
+  setWord(lastChosen);
+}
+
+/* wait for the display font so glyph sampling uses Fraunces */
+let booted=false;
+function boot(){ if(booted) return; booted=true; loadPoem(0); }
+document.fonts.load('600 200px Fraunces').then(boot);
+setTimeout(boot, 1800); /* fallback if the font is slow */
+/* if the font arrives after boot, re-sample the current word silently */
+document.fonts.addEventListener('loadingdone', ()=>{ if(currentWord) setWord(currentWord, true); });
+</script>
+</body>
+</html>
