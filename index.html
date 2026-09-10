@@ -396,7 +396,12 @@ addEventListener('pointermove', e=>{
   if(mx>gx&&mx<gx+gw&&my>gy&&my<gy+gh){ if(stateVal.textContent==='SETTLING') setState('CARVING'); }
   else if(stateVal.textContent==='CARVING') setState('SETTLING');
 });
-addEventListener('pointerleave', ()=>{mActive=false; mx=my=-9999;});
+function dropPointer(){ mActive=false; mx=my=-9999;
+  if(stateVal.textContent==='CARVING') setState('SETTLING'); }
+// pointerleave does not bubble and is unreliable on window; pointerout with
+// no relatedTarget is what actually fires when the cursor leaves the page.
+addEventListener('pointerout', e=>{ if(!e.relatedTarget) dropPointer(); });
+addEventListener('blur', dropPointer);
 
 const stateVal = document.getElementById('stateVal');
 function setState(s, red){
@@ -454,9 +459,16 @@ function frame(t){
     ctx.lineWidth = pass? 1.3 : 1.25;
     ctx.stroke();
   }
-  requestAnimationFrame(frame);
+  rafId = requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+
+/* The loop used to run forever, including in a background tab. Pause it
+   when the page is hidden and pick up where it left off on return. */
+let rafId = requestAnimationFrame(frame);
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden){ cancelAnimationFrame(rafId); rafId = 0; }
+  else if(!rafId){ rafId = requestAnimationFrame(frame); }
+});
 
 /* ═══ UI wiring ═══════════════════════════════════════════════ */
 const poemBox=document.getElementById('poemBox');
