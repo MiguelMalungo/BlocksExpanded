@@ -1,12 +1,19 @@
 /* ═══════════════════════════════════════════════════════════════
    BLOCKS — poems by Miguel Ferraz Guedes, in book order.
-   Each poem: { title  — one word, given for this edition (the ink
-                          forms it by default),
-                lines  — the poem exactly as printed in the book,
-                words  — word → expansion (click a word to open it) }
+   Each poem: { title    — one word, given for this edition,
+                face     — the portrait the ink forms for it: the name
+                           of a picture in the faces folder,
+                sentence — the poem distilled to one sentence; this is
+                           what the site shows,
+                lines    — the poem exactly as printed in the book
+                           (kept for reference, not shown),
+                words    — word → expansion notes from the first
+                           edition of the site (kept, not shown) }
    ═══════════════════════════════════════════════════════════════ */
 const POEMS = [
 { title:"sail",
+  face:"woman-sun",
+  sentence:"Sail beyond truth and you will find love.",
   lines:["AND SAIL AN OCEAN OF YOUTH","PUSHING BELOW AS ABOVE","MY JOURNEY´S EFFORTS FOUND TRUTH","AND PASSING TRUTH I FOUND LOVE"],
   words:{
     sail:"To sail is to entrust your weight to the invisible. The wind was never yours; the yielding was.",
@@ -16,6 +23,8 @@ const POEMS = [
     love:"Beyond truth there is a further country. Love is what truth becomes when it stops needing to be right."
   }},
 { title:"actions",
+  face:"youth-cables",
+  sentence:"Only actions make my energy real; the rest is pretending.",
   lines:["MY ACTIONS MATERIALIZING","THE ENERGY MY BEING'S SENDING","OTHERWISE ALL BECOMES NOTHING","I'M JUST ACTING ON PRETENDING"],
   words:{
     actions:"An action is a prayer that consented to take on a body. What we do is the visible remainder of what we are.",
@@ -25,6 +34,8 @@ const POEMS = [
     pretending:"To pretend is to move without being moved — gesture emptied of soul. The world forgives it, and forgets it."
   }},
 { title:"truths",
+  face:"elder-sun",
+  sentence:"We invent coherence, call it truths, and go on knowing nothing.",
   lines:["WE CALL IT TRUTHS AND INVENT","COHERENCE WITHIN A RING","PHILOSOPHIZING, IMAGINING…","TO KNOW, NOT KNOWING A THING"],
   words:{
     truths:"We say truths as if the infinite could be counted. Each truth is a lantern carried into a night that does not end.",
@@ -34,6 +45,8 @@ const POEMS = [
     knowing:"The summit of knowledge is a clear view of its own foothills. To know that one does not know — this is where wisdom draws its first breath."
   }},
 { title:"play",
+  face:"boy-fair",
+  sentence:"Life is too serious to be taken as anything but play.",
   lines:["THE CREATION COSMIC CYCLE","I CHOOSE TO JOIN IN EACH DAY","LIFE IS A SERIOUS MATTER","I SHOULD TAKE IT AS PURE PLAY"],
   words:{
     creation:"Creation did not happen; it is happening. The wheel turns through you this very moment, asking nothing but attendance.",
@@ -43,6 +56,8 @@ const POEMS = [
     day:"A day is creation in miniature — dawn, world, dusk, dissolution. You are given thousands, and each one is the whole."
   }},
 { title:"heaven",
+  face:"woman-reach",
+  sentence:"I want this earth too much to ever arrive in heaven.",
   lines:["HOW WILL I ARRIVE IN HEAVEN","THAT EXPECTED DAY AND SUCH","THAT I NEVER STOP TO SIN","ON THIS EARTH I WANT SO MUCH"],
   words:{
     heaven:"A paradise that requires the death of this world is a strange gratitude. Perhaps heaven is the name we give to earth, seen rightly.",
@@ -52,6 +67,8 @@ const POEMS = [
     want:"Desire is the soul leaning toward the world. Even the mystics, at the end, speak of longing — they only enlarge its object."
   }},
 { title:"sprout",
+  face:"girl-sun",
+  sentence:"Bury the points you've made and let each moment sprout a new you.",
   lines:["BURY ALL THE POINTS YOU'VE MADE","AND SPROUT A NEW POINT OF VIEW","EXPRESSING ALONG THIS JOURNEY","AT EACH MOMENT A NEW YOU"],
   words:{
     bury:"What is buried is not lost but planted. The dark does to our certainties what soil does to seed — undoes them into life.",
@@ -61,6 +78,8 @@ const POEMS = [
     moment:"At each moment, a new you: the self is not a statue but a river's habit of holding shape. The old selves are not dead; they are depth."
   }},
 { title:"prism",
+  face:"eye-woman",
+  sentence:"The world is light through my prism, as wide as my vision.",
   lines:["AS THE LIGHT SOURCE STRIKES MY PRISM","I PROJECT MY WORLD AND MOMENTS","CREATING KALEIDOSCOPICALLY","AS WIDE AS MY VISION OPENS"],
   words:{
     light:"One light, endlessly divided. We do not each carry a different sun; we each bend the same one differently, and call the bending a life.",
@@ -70,6 +89,8 @@ const POEMS = [
     vision:"The world arrives exactly as wide as the eye consents to open. Wonder is an aperture, and it is adjustable."
   }},
 { title:"cat",
+  face:"cats-leap",
+  sentence:"My cat needs no name, no stories and no philosophy to be fulfilled.",
   lines:["MY CAT NEVER TOLD HIS NAME","OUR STORIES FOR HIM DO NOT MATTER","NOT KNOWING MATHS OR PHILOSOPHY","HE FULFILLS HIMSELF WAY BETTER"],
   words:{
     cat:"The cat is a small monk who took no vows and keeps them all. His silence is not absence of speech but freedom from it.",
@@ -79,6 +100,8 @@ const POEMS = [
     fulfills:"Fulfilment without doctrine: to wake, to stretch, to be entirely spent in being. What we seek in books, he is."
   }},
 { title:"ego",
+  face:"man-sun",
+  sentence:"The ego takes you far and leaves you there alone.",
   lines:["THIS NEED FOR THE UPPER HAND","LIKE A DOG GUARDING THE BONE.","DEAR EGO YOU TOOK ME THIS FAR","BUT YOU LEFT ME HERE!.. ALONE"],
   words:{
     hand:"The upper hand exists only while another hand is beneath it. Every victory of this kind is a rope tying victor to vanquished.",
@@ -88,6 +111,8 @@ const POEMS = [
     alone:"Every height taken by force has the same weather: clear, far-seeing, and empty of company. The summit teaches what the climb concealed."
   }},
 { title:"story",
+  face:"woman-cables",
+  sentence:"Don't get attached to your truths: you are a story telling machine.",
   lines:["DON'T GET TOO ATTACHED TO TRUTHS","OR WHAT YOU BELIEVE YOU'VE SEEN","NEVER FORGET WHAT YOU ARE","A STORY TELLING MACHINE"],
   words:{
     attached:"Hold your truths as the tree holds its leaves — fully, and ready for autumn.",
@@ -97,6 +122,8 @@ const POEMS = [
     machine:"A machine that knows itself a machine has already broken the mechanism. That knowing is the small god in the works."
   }},
 { title:"coin",
+  face:"woman-branches",
+  sentence:"Toss a coin and, before it lands, your heart already knows.",
   lines:["PLACE THE TWO OPTIONS SIDE BY SIDE","A PREFERENCE IS CLEAR AND TRANSPIRES","IF NOT TOSS A COIN AND BEFORE LANDING","YOU'LL KNOW WHAT YOUR HEART DESIRES"],
   words:{
     options:"The mind lays out its two roads and measures; the heart left long ago down one of them. Deliberation is often only the sound of catching up.",
@@ -106,6 +133,8 @@ const POEMS = [
     heart:"The heart's desire is older than the dilemma. All rituals of choosing exist so that, for one unguarded instant, you may hear yourself."
   }},
 { title:"search",
+  face:"man-branches",
+  sentence:"Fountains, mantras, church and science are all one inner search.",
   lines:["SAME I THAT THROWS COINS IN FOUNTAINS","SINGS MANTRAS AND KNEELS IN CHURCH","GETS AMAZED BY ARTS AND SCIENCE","ROAMS THE WORLD IN INNER SEARCH"],
   words:{
     fountains:"A coin in a fountain: hope given weight and let go into water. The smallest currency of the infinite.",
@@ -115,6 +144,8 @@ const POEMS = [
     search:"The search is inward and yet demands the whole earth. We travel ten thousand miles to arrive at a room in ourselves that was always unlocked."
   }},
 { title:"garden",
+  face:"woman-roots",
+  sentence:"Keep weeding opinions from your garden until the inner voice speaks.",
   lines:["IM WEEDING ALL THOSE OPINIONS","GROWN IN MY GARDEN OF CHOICE","TELLING ME OF GOODS AND EVILS","SHUTTING OFF MY INNER VOICE"],
   words:{
     weeding:"To weed is to choose what may drink the light. A soul, like a garden, is defined less by what it grows than by what it removes.",
@@ -124,6 +155,8 @@ const POEMS = [
     voice:"The inner voice does not shout, having nothing to sell. Silence is not its absence but the clearing where it finally steps out."
   }},
 { title:"dreaming",
+  face:"man-young",
+  sentence:"Am I the dreamer of a god, or the dream of a goddess?",
   lines:["LIVING. DREAMING. THINKING. WONDERING","WHAT AM I?  WHAT IS TO BE?","DO I IMAGINE A GOD?","OR THE GODDESS IS DREAMING ME?"],
   words:{
     living:"Four verbs and no possessions — the honest inventory of a human being. Everything else is luggage.",
@@ -133,6 +166,8 @@ const POEMS = [
     goddess:"Perhaps you are not the dreamer but the dream — thought tenderly by something vast. This is not a fear. It is the feeling of being held."
   }},
 { title:"moon",
+  face:"elder-braids",
+  sentence:"Describe future bliss in the present tense and craft it accepting what is.",
   lines:["THE MOON OFFERED ME THIS TASK","SEE A FUTURE WORLD OF BLISS","DESCRIBE IT IN PRESENT TENSE","CRAFT IT ACCEPTING WHAT IS"],
   words:{
     moon:"The moon gives the assignments the sun is too bright to see. She governs the tides, and the imagination, which is also a tide.",
@@ -142,6 +177,8 @@ const POEMS = [
     accepting:"Craft from acceptance, not against it. What-is is the only clay actually in your hands; the rest is weather."
   }},
 { title:"love",
+  face:"woman-crown",
+  sentence:"Complete love is love loving itself: unspoken, so forget I said so.",
   lines:["FOR A LOVE COMPLETE AND TOTAL","LOVE LOVING ITSELF SHOULD OCCUR","THE LOVER LOVING IN THE LOVED ONE","THE LOVER THAT LOVES HIM OR HER","AND BOTH BE LOVING IN THEMSELVES","THE LOVER THEIR LOVERS LOVE","AND SINCE LOVE STRIKES UNSPOKEN","I'LL FORGET ALL THE ABOVE"],
   words:{
     love:"The word repeats until it wears through meaning into being — a mantra disguised as a definition, a wheel turning toward stillness.",
@@ -152,6 +189,8 @@ const POEMS = [
     forget:"Having built the ladder rung by rung, the poem kicks it away. What love remembers, the mind was never told."
   }},
 { title:"source",
+  face:"boy-branches",
+  sentence:"Creativity is a source never sealed, so unbolt perception and the answers appear.",
   lines:["CREATIVITY IS ALWAYS THERE","THE SOURCE WILL NEVER BE SEALED","UNBOLT THE DOORS OF PERCEPTION","AND ANSWERS WILL BE REVEALED"],
   words:{
     creativity:"Creativity is not a visitor to be summoned but a spring already running beneath the house. The task is not invocation; it is excavation.",
@@ -161,6 +200,8 @@ const POEMS = [
     answers:"Answers are not manufactured; they are revealed — already present in the room, waiting only for the door to learn its true vocation."
   }},
 { title:"alive",
+  face:"elder-halo",
+  sentence:"Be so alive that life still shines in death.",
   lines:["LIFE FOR ME IS SUCH A LOVE","MY LOVE FOR LIFE I MUST SHOUT","WELL ALIVE WHEN DEATH MAY COME","IN DEATH ITSELF LIFE SHINES OUT"],
   words:{
     life:"To declare life a love affair — not a trial, not a task — is the most defiant philosophy there is, and the least defended.",
@@ -170,6 +211,8 @@ const POEMS = [
     shines:"Light does not negotiate with darkness; it simply exceeds it. So does a life that was fully loved while it was had."
   }},
 { title:"sailor",
+  face:"elder-frost",
+  sentence:"The Portuguese sailor dreams a future past where mankind is freed at last.",
   lines:["YES I'M A SAILOR!.. PORTUGUESE!","I DREAM OF THE FUTURE PAST","WHERE BY THE SEAS SALTY BREEZE","MANKIND WILL BE FREED AT LAST"],
   words:{
     sailor:"To be a sailor and Portuguese is to inherit the horizon as a family heirloom — and saudade, the compass that points at what is gone.",
@@ -179,6 +222,8 @@ const POEMS = [
     freed:"The Fifth Empire, spoken softly: an empire of no territory, whose only conquest is the end of conquest itself."
   }},
 { title:"road",
+  face:"man-branches",
+  sentence:"With no why and little load, we walk into the unknown together as one.",
   lines:["THE UNIVERSE NEVER ASKS WHY","AVOID BRINGING TOO MUCH LOAD","LETS MARCH TILL THE UNKNOWN… TOGETHER","WE ARE ALL ONE UP THIS ROAD"],
   words:{
     universe:"The universe keeps no office of explanations. It blossoms and burns without footnotes. Its silence is not a withholding; it is the whole answer, unabridged.",
@@ -188,6 +233,8 @@ const POEMS = [
     together:"'Together' is the one provision that grows lighter the more of it you carry."
   }},
 { title:"freedom",
+  face:"youth-cables",
+  sentence:"I crave no power, only the freedom to speak truth to it.",
   lines:["I DO CRAVE ANY POWER","JUST FREEDOM SO ME AND YOU","MAY SPEAK TO THE ONES IN POWER","ABOUT WHAT WE THINK ITS TRUE"],
   words:{
     power:"Power over others is a hunger that eats its holder. The other power — to stand and speak — feeds everyone it touches.",
@@ -196,6 +243,8 @@ const POEMS = [
     true:"To say what we think is true — holding it firmly enough to speak, loosely enough to be corrected — is the whole art of the citizen."
   }},
 { title:"change",
+  face:"elder-sun",
+  sentence:"Change is the only constant; when lightning strikes, begin again.",
   lines:["THE ONLY CONSTANT IS CHANGE","OLD WAYS MAY NOT BE THE BEST","IF LIGHTNING FATE STRIKES THIS EASTER","REHASH IT ALL IN THE WEST"],
   words:{
     constant:"Heraclitus said it by the river and it has not stopped being true: the only pillar of the house is its rebuilding.",
@@ -205,6 +254,8 @@ const POEMS = [
     west:"Struck in the east of your life, begin again in the west. It is the same sun; it has merely taught you a second way to stand in it."
   }},
 { title:"unexpected",
+  face:"eye-woman",
+  sentence:"The unexpected quickens the heart and proves the impossible can happen.",
   lines:["UNEXPECTED THINGS DO HAPPEN","WHICH ALWAYS RAISE THE HEARTS BEATINGS","REMINDS US OF POSSIBILITIES","AND OF IMPOSSIBLE MEETINGS"],
   words:{
     unexpected:"The unexpected is the world reminding us that the script has margins, and that something is always writing in them.",
@@ -214,6 +265,8 @@ const POEMS = [
     happen:"Things happen — uncaused, uncurated, undeserved. This is the poem's quiet heresy, and its deepest comfort."
   }},
 { title:"people",
+  face:"elder-braids",
+  sentence:"Finding your people is easy, but treat them as if bound for eternity.",
   lines:["IT'S NOT HARD TO FIND YOUR PEOPLE","BUT TO FEEL AND TREAT THEM RIGHT","LIKE YOU ARE BOUND FOR ETERNITY","AND YES… THERE'S LOVE AT FIRST SIGHT"],
   words:{
     people:"Your people are scattered through the world like water underground — common, hidden, findable. The desert is not in the finding but in the keeping.",
@@ -222,6 +275,8 @@ const POEMS = [
     sight:"Love at first sight exists because the soul reads faster than the mind. Recognition is memory from a book we do not remember opening."
   }},
 { title:"rest",
+  face:"woman-branches",
+  sentence:"Think less, rest the mind, and visions come to light.",
   lines:["DON'T YOU THINK TOO MUCH MY FRIEND","AND REST THE MIND GOLDEN BRIGHT","ALLOWING IDEAS AND VISIONS","TO BE REVEALED… COME TO LIGHT!"],
   words:{
     think:"Thought is a good servant that dreams of the throne. Some days the kingdom is saved by giving it the day off.",
@@ -231,6 +286,8 @@ const POEMS = [
     light:"Revelation is shy. It waits for the noise to end, then enters like dawn: without effort, without argument, everywhere at once."
   }},
 { title:"illusion",
+  face:"man-young",
+  sentence:"I sleep well in this illusion, dreamed and watched over by the goddess.",
   lines:["I SLEEP WELL IN THIS ILLUSION","THE GODDESS DREAMS ME TO BE","WELL ALIVE INSIDE OF HER","AND SHE WATCHES OVER ME"],
   words:{
     sleep:"To sleep well inside an illusion, one must first forgive it for being one. He has; he calls it a cradle, and the night agrees.",
@@ -240,6 +297,8 @@ const POEMS = [
     watches:"To be watched over is the first prayer we learn and the last we relinquish. The poem grants it nightly, and asks for nothing in return."
   }},
 { title:"actor",
+  face:"man-sun",
+  sentence:"Control your acting, or the actor will control you.",
   lines:["TO HAVE CONTROL OF YOUR ACTING","AN AMAZING THING TO DO","IT CAN HAPPEN THAT THE ACTOR","WILL TAKE OVER, CONTROLS YOU!"],
   words:{
     control:"To govern one's own performance is mastery; to be governed by it is the quietest of captivities, applauded nightly.",
@@ -248,6 +307,8 @@ const POEMS = [
     you:"The 'you' beneath the role is patient but not immortal. Visit it often, or one day the mirror will show only the understudy."
   }},
 { title:"light",
+  face:"woman-sun",
+  sentence:"God does not talk or write; her emanating light keeps me alive.",
   lines:["I DONT BELIEVE GOD CAN TALK","AND IM SURE THAT HE DONT WRITE","JUST THAT WHAT KEEPS ME ALIVE","IS HER EMANATING LIGHT"],
   words:{
     god:"A god who neither speaks nor writes has retired from persuasion and kept only presence — which needs no grammar, and casts no doubt.",
@@ -257,6 +318,8 @@ const POEMS = [
     light:"Mid-poem, He becomes Her — because light has no gender, only warmth, and the heart reaches for whichever word is nearest the flame."
   }},
 { title:"king",
+  face:"elder-frost",
+  sentence:"Rule yourself as a king, firm and fair, and know when to let go.",
   lines:["DECIDE AS KING. FIRM AND FAIR","FREE… IMMERSED IN NATURES FLOW","YOU WILL HONOR YOUR COMMITMENTS","YOU WILL KNOW WHEN TO LET GO"],
   words:{
     king:"Decide as king — sovereign not of others but of the murmuring parliament within. Most thrones are lost in that chamber first.",
@@ -266,6 +329,8 @@ const POEMS = [
     go:"Knowing when to let go is the last art of sovereignty. Even kingdoms are seasons; the wise king bows to autumn."
   }},
 { title:"woman",
+  face:"woman-reach",
+  sentence:"Woman carries her thorn unseen, past death, to where we are all born.",
   lines:["WOMAN: A LOVING SAPTIAL DREAMING BEING","THAT CARRIES CROSSES","WITH AN UNCONFESSED MADDENING THORN","SWEET SUFFERING","TAKEN TO A BLACK PLACE… MAN UNSEING,","WHERE DEATH FLIES BY,","THERE WHERE BOYS AND GIRLS COME BORN"],
   words:{
     woman:"The poem reaches for a definition and builds an altar instead. Some words are larger than the language that carries them.",
@@ -275,6 +340,8 @@ const POEMS = [
     born:"The black place man does not see is also the gate through which everyone entered. Every birth is a return from a country only she has visited."
   }},
 { title:"heresy",
+  face:"youth-cables",
+  sentence:"Heresy cuts our chains and turns slaves of fantasy into gods of imagination.",
   lines:["BY WHIPLASHES OF HERESY","THEY CUTTED THE CHAINS OF PERCEPTION","WHERE NO LONGER SLAVES OF FANTASY","BUT GODS OF MAGINATION"],
   words:{
     heresy:"Every liberation was heresy first. What the temple calls a whip, the chained call a key.",
@@ -284,6 +351,8 @@ const POEMS = [
     fantasy:"Fantasy happens to you, like rain. Imagination is something you do, like sowing. One waters nothing; the other feeds the world."
   }},
 { title:"winds",
+  face:"woman-roots",
+  sentence:"There are no bad winds for those who flow with events.",
   lines:["LIKE THERE ARE NEVER BAD WINDS","AND YOU KNOW WHERE YOU SHOULD GO","NOT TRYING TO LEAD EVENTS","BUT BEING ONE WITH THEIR FLOW"],
   words:{
     winds:"There are no bad winds — only sails unadjusted. The wind is never a verdict; it is only ever an instruction in a language of pressure.",
@@ -292,6 +361,8 @@ const POEMS = [
     flow:"Union with the flow is not surrender of the will but its refinement — the difference between the oar that fights and the oar that converses."
   }},
 { title:"thinking",
+  face:"woman-cables",
+  sentence:"I think, therefore something may exist that is thinking me.",
   lines:["I THINK THEREFORE SOMETHING MIGHT","EXIST AND BE THINKING ME","THEN I KNOW I AM WHILE THINKING","ME AND ALL AROUND TO BE"],
   words:{
     think:"Descartes entered this door and locked himself in a single certain room. The poem enters the same door and walks out into the garden.",
@@ -300,6 +371,8 @@ const POEMS = [
     around:"To think the world into presence is a lighthouse duty. Attention is the tax we pay for a coastline; pay it gladly."
   }},
 { title:"surf",
+  face:"boy-fair",
+  sentence:"Stop swimming so hard and surf, for life is perfect with its mistakes.",
   lines:["A FULL FORMED SONG IN A DREAM","SPONTANEOUS DANCE THAT RELEASES","VERY ORDINARY MOMENTS","MAKE FOR GREAT CREATIVE PIECES","NOT READY? HAS ONE MISTAKE?","IT MIGHT BE PERFECT WITH FIVE","SWIMMING TOO HARD TYRES… SINKS","BETTER SURF THE WAVE OF LIFE"],
   words:{
     song:"Songs arrive whole in dreams to remind the waking craftsman who the senior partner is. We do not write them; we take dictation.",
@@ -309,6 +382,8 @@ const POEMS = [
     surf:"The swimmer fights the sea and tires; the surfer borrows it and flies. Grace is not the reward of effort but of timing."
   }},
 { title:"maps",
+  face:"woman-branches",
+  sentence:"Love is on no maps, so wait for the goddess to show you.",
   lines:["WHEN YOU'RE TRYING TO FIND LOVE","MAPS WON'T TELL YOU WHERE IT IS","YOU WAIT FOR THE GODDESS WILL","TO SHOW YOU WHEN SHE WELL PLEASE"],
   words:{
     love:"Love is the one country that redraws its borders when surveyed. It cannot be found by looking — only recognized upon arrival.",
@@ -317,6 +392,8 @@ const POEMS = [
     goddess:"Love keeps the goddess's calendar, not yours. She is never punctual; she is something better — exact."
   }},
 { title:"autobiography",
+  face:"elder-sun",
+  sentence:"What you suppose I am is your autobiography; still, I like to hear it.",
   lines:["IT'S YOUR AUTOBIOGRAPHY","STILL I LIKE TO HEAR YOU. MAN..","IN YOUR OWN WAY AND LIKE, LIKING","THAT WHAT YOU SUPPOSE I AM"],
   words:{
     autobiography:"Whatever anyone tells you, they are telling you themselves. Every anecdote is a self-portrait with the signature hidden.",
@@ -325,6 +402,8 @@ const POEMS = [
     suppose:"What you suppose I am belongs to you, not to me — and yet I lean in. There is tenderness in being invented by a friend."
   }},
 { title:"better",
+  face:"elder-braids",
+  sentence:"Instead of damning her, improving myself may help her turn out better.",
   lines:["YES THAT ONE I KNOW HER WELL","SHES DAMNED LIKE THE WORST EVER","BUT MAYBE IMPROVING MYSELF","WOULD HELP HER TO TURN OUT BETTER"],
   words:{
     know:"To know her well — the world, a woman, life itself — is to have earned the full right of complaint, and to lay it down unused.",
@@ -333,6 +412,8 @@ const POEMS = [
     better:"The world turns out better in the neighbourhood of better souls. Not a doctrine of everything; a devotion for each day."
   }},
 { title:"forces",
+  face:"man-sun",
+  sentence:"Mysterious forces are driving this by a masterplan only the devil knows.",
   lines:["THERE ARE MYSTERIOUS FORCES","DRIVING WHERE THIS WHOLE THING GOES","ACCORDING TO GODS MASTERPLAN","AND THE DEVIL ONLY KNOWS"],
   words:{
     forces:"Mysterious forces: the honest name for everything that happens without consulting us — which is nearly everything, and mostly for the best.",
@@ -341,6 +422,8 @@ const POEMS = [
     devil:"'The devil only knows' — where theology exhales into folk wisdom. Even mystery, it turns out, keeps a sense of humour."
   }},
 { title:"muse",
+  face:"woman-sun",
+  sentence:"Make room for your muse, but never try to own her.",
   lines:["MAKE ROOM IN YOUR HOUSE FOR YOUR MUSE","THEN LET HER INSPIRE YOU… CHILL!","DON'T TRY TO OWN HER… YOU'LL LOOSE HER","AND ALL SHE COULD MAKE YOU FEEL"],
   words:{
     room:"The muse asks first for architecture: an hour swept clean, a chair by the window, a silence with her name on it. Inspiration is mostly hospitality.",
@@ -350,6 +433,8 @@ const POEMS = [
     feel:"What she could make you feel is the true wage of the work. The poems themselves are only the receipts, kept for the memory of her visits."
   }},
 { title:"palette",
+  face:"child-curls",
+  sentence:"Life is a moving painting we tune from our palette of experiences.",
   lines:["FROM THIS PALETTE OF EXPERIENCES","AND THE TONES WE'VE BEEN CREATING","WE TUNE TO MAKE THIS UNIQUE","LIFE JUST LIKE A MOVING PAINTING"],
   words:{
     palette:"Experience is pigment, never verdict. The darkest years grind down into precisely the shadows a deep painting needs.",
@@ -358,6 +443,8 @@ const POEMS = [
     painting:"A moving painting never dries. This is its hardship and its absolution: the wet edge is always open, and the brush is always in your hand."
   }},
 { title:"channel",
+  face:"man-young",
+  sentence:"The universe is always transmitting; set your channel and see the patterns.",
   lines:["THE UNIVERSE IS ALWAYS TRANSMITTING","SET YOUR CHANNEL WITH INTENTION","SIT IN NATURE, RUN IN CROWDS","THERES PATTERNS IN EACH DIMENSION"],
   words:{
     transmitting:"The broadcast has never once paused; only the receivers sleep. What we call emptiness is a frequency we stopped tuning.",
@@ -366,6 +453,8 @@ const POEMS = [
     patterns:"The universe rhymes across every scale — shell and galaxy, breath and tide. Noticing the rhyme is where science and prayer are still the same act."
   }},
 { title:"part",
+  face:"elder-halo",
+  sentence:"All our philosophies and theologies hold only a tiny part of God.",
   lines:["FROM ALL YOUR PHILOSOPHIES","YOUR THEOLOGIES AND ART","EVERYTHING YOU THINK IS GOD","IS OF GOD A TINY PART"],
   words:{
     philosophies:"Philosophies are nets lowered into the deep. What they raise is real; what they miss is the ocean.",
@@ -374,6 +463,8 @@ const POEMS = [
     part:"A tiny part: not a rebuke but a scale. The drop is genuinely the sea; it is simply not the whole of it, and need not be."
   }},
 { title:"beauty",
+  face:"eye-woman",
+  sentence:"If beauty is in the eye, love has blinded mine.",
   lines:["IF BEAUTY IS IN THE GAZERS EYE","THEN IM BLINDLY STUNNING AS SUCH","THAT I DON'T KNOW IF YOU'RE BEAUTIFUL","BECAUSE I LOVE YOU TOO MUCH"],
   words:{
     beauty:"Beauty in the gazer's eye — the proverb everyone repeats; the poem carries it faithfully to its luminous collapse.",
@@ -382,6 +473,8 @@ const POEMS = [
     love:"To love too much to judge: the only aesthetic verdict worth being disqualified by."
   }},
 { title:"faith",
+  face:"man-branches",
+  sentence:"Act your faith: the god you believe in may be what covers God.",
   lines:["MORE THAN IN YOUR GOD BELIEVE","THE FAITH YOU ARE AND YOU ACT","MAYBE THE GOD YOU HAVE FAITH IN","COVERS THE GOD GOD'S IN FACT"],
   words:{
     believe:"Belief is a noun kept in the house; faith is a verb that leaves with you each morning. The poem asks for the one with footprints.",
@@ -390,6 +483,8 @@ const POEMS = [
     fact:"Behind every image of the divine, something un-imaged breathes. The poem bows toward it and wisely declines to paint."
   }},
 { title:"merge",
+  face:"elder-frost",
+  sentence:"May I reach the merge of the best futures and the best left behind.",
   lines:["MAY GOD ALLOW ME TO REACH","SUCH PLACE IM TRYING TO FIND","THE MERGE OF THE BEST OF FUTURES","WITH ALL THE BEST LEFT BEHIND"],
   words:{
     reach:"A prayer for coordinates: the meridian where going forward and coming home cease to be opposite directions.",
@@ -398,6 +493,8 @@ const POEMS = [
     behind:"What was best in the past is not luggage to retrieve but a vintage to blend — the old light, decanted into the new wine."
   }},
 { title:"fate",
+  face:"woman-reach",
+  sentence:"To embrace fate is to become all that surrounds me, without losing myself.",
   lines:["EMBRACED MY FATE… RESURRECTED!","CRYSTAL CLEAR I COULD FORESEE","THAT DAY I'LL BELONG TO THAT OTHER","WHICH IS ALL THAT SURROUNDS ME","HUMANS, ANIMALS AND PLANTS","EVEN THE STARS AND THE SEA","YES… I WILL NOT LOOSE MYSELF…","FROM THAT OTHER I WILL BE"],
   words:{
     fate:"Fate resisted is a wall; fate embraced is a road. Nothing about the path changed — only the walker stopped bleeding against it.",
@@ -407,6 +504,8 @@ const POEMS = [
     myself:"To dissolve into the whole and remain — the drop does not lose its shine for joining the wave. Union is not erasure; it is address."
   }},
 { title:"leaves",
+  face:"girl-sun",
+  sentence:"Let us restart as two vibrating leaves, listening with our whole bodies.",
   lines:["LET'S RESTART THE CONVERSATION","AS TWO PAIRED VIBRATING LEAVES","LISTENING WITH OUR WHOLE BODIES","SUSPENDING THE DISBELIEFS"],
   words:{
     restart:"Every bond carries a hidden door marked 'again'. Humility is the hand that finds the handle first.",
@@ -415,6 +514,8 @@ const POEMS = [
     disbeliefs:"We suspend disbelief for every theatre and rarely for each other. The poem asks for the same courtesy the stage receives: enter, and believe a while."
   }},
 { title:"real",
+  face:"boy-branches",
+  sentence:"What matters is not to have lived but to live and feel something real.",
   lines:["DOESN'T MATTER TO HAVE LIVED","MATTERS TO LIVE… AND TO FEEL…","SOMETHING IS DIFFERENT OUTSIDE","THEN YOU'RE LIVING… SOMETHING REAL!"],
   words:{
     lived:"'To have lived' is an archive — honourable, ordered, cold. The poem votes for the open window over the shelf.",
@@ -424,6 +525,8 @@ const POEMS = [
     real:"The real is known by its footprints: it alters what it touches. All else is commentary, however beautifully produced."
   }},
 { title:"avatar",
+  face:"cats-leap",
+  sentence:"Everyone is you under another avatar; love them by loving yourself as you are.",
   lines:["LEARN THAT EVERYONE ELSE IS YOU","UNDER A DIFFERENT AVATAR","LEARN TO LOVE EVERYONE ELSE","BY LOVING YOURSELF! …AS YOU ARE"],
   words:{
     everyone:"Everyone else is you, delayed or advanced by circumstance — the same traveller issued different weather.",
@@ -432,6 +535,8 @@ const POEMS = [
     are:"'As you are' — three words that turn self-love from a renovation into a homecoming. The door was never locked; you were only away."
   }},
 { title:"vagabond",
+  face:"man-sun",
+  sentence:"Call me vagabond, for my god asks no proofs and is in everything that moves.",
   lines:["AM NOT POLITE! IM NOT RUDE!","I´M NEITHER STUPID NOR SMART","JUST A PRODUCT OF THE MEDIUM","WHERE I'VE BEEN RAISED FROM THE START","CALL ME CRAZY, VAGABOND…","A CHRISTIAN, BUDDHIST WHAT NOT","MONARCH, ANARCHO DEMOCRAT","A MIX OF THE GOOD THOSE GOT","OR CALL ME BLASPHEMOUS DEVIL","FOR THE PREACHINGS I DON'T HEAR","I DON'T BELIEVE IN THAT GOD","THAT YOU BARGAIN WITH ON FEAR","WHAT I BELIEVE IS NOT DEFINED","DOES NOT DEMAND ME FOR PROOFS","THE WORLD STANDS IN ITS ETERNITY","IT'S IN EVERYTHING THAT MOVES"],
   words:{
     medium:"A product of the medium: before judging the fish, taste the water. Every soul swims in a sea it did not choose and mostly cannot see.",
@@ -442,6 +547,8 @@ const POEMS = [
     moves:"Divinity relocated: not enthroned above the world but circulating through it — in everything that moves, taking attendance by aliveness."
   }},
 { title:"void",
+  face:"woman-branches",
+  sentence:"Love can fill you at will, yet only the void is real.",
   lines:["LOVE IS THE ULTIMATE ANSWER","AND CAN FILL YOU UP AT WILL","MAY YOU ONE DAY COME TO SEE","THAT ONLY THE VOID IS REAL"],
   words:{
     love:"Love as the final answer — given first, so that the void arriving afterwards reads as depth, not as loss.",
@@ -450,6 +557,8 @@ const POEMS = [
     real:"The void is not love's contradiction but its stage — the silence that lets the music mean, the space that lets the embrace close."
   }},
 { title:"altruisms",
+  face:"woman-crown",
+  sentence:"Most of my altruisms were domination dressed as helping.",
   lines:["FOR MOST OF MY ALTRUISMS","HAD GESTURES OF DOMINATION","OBSTRUCTED ON OTHERS LIVING","DESTRUCTIVE HELPING SENSATION"],
   words:{
     altruisms:"An honest audit of generosity, by lamplight: how much of the giving was governance in a gentler robe?",
@@ -458,6 +567,8 @@ const POEMS = [
     helping:"When helping becomes a sensation the helper savours, the helped have become ingredients. True aid tastes of nothing; it simply nourishes elsewhere."
   }},
 { title:"artist",
+  face:"woman-cables",
+  sentence:"The artist tries to show what we already know but cannot see.",
   lines:["THE ARTIST CAN NOT CONTAIN IT","AND GOES ON TRYING TO SHOW","THAT WHAT WE STILL CANNOT SEE","ALTHOUGH WE ALREADY KNOW"],
   words:{
     artist:"The artist is a fissure in the wall between the known and the sayable. The light was always pressing; the crack merely consented.",
@@ -466,6 +577,8 @@ const POEMS = [
     know:"We already know — this is the secret. Art does not inform; it reminds. Every gallery is a memory palace for the species, every canvas a string tied round the world's finger."
   }},
 { title:"clouds",
+  face:"boy-fair",
+  sentence:"Watch the clouds and stars until they wash away desires and eternalize the hour.",
   lines:["WATCH THE CLOUDS. THE STARS. THE SEA","THEIR COURSES AND HIGHEST POWER","WASH AWAY DUSTY DESIRES","AND ETERNALIZE THE HOUR"],
   words:{
     clouds:"Clouds are the sky thinking aloud. To watch them is to audit eternity's slowest lecture, and to pass simply by staying.",
@@ -474,6 +587,8 @@ const POEMS = [
     eternalize:"To eternalize the hour is not to lengthen it but to deepen it. Eternity does not run along time; it runs down into it, like a root."
   }},
 { title:"unhide",
+  face:"girl-sun",
+  sentence:"I don't transmit light; sometimes I unhide the light in you.",
   lines:["YOU SAY THAT I TRANSMIT LIGHT","BUT THAT IS NOT WHAT I DO","I ONLY, SOMETIMES, JUST MIGHT","UNHIDE THE LIGHT THERE'S IN YOU"],
   words:{
     transmit:"To transmit would make him the source; he declines the elevation. The purest teachers are mirrors that have learned discretion.",
@@ -482,6 +597,8 @@ const POEMS = [
     unhide:"To unhide: the gentlest of all verbs of love. No light changes hands; a curtain is drawn back, and the room discovers it was never dark."
   }},
 { title:"sun",
+  face:"elder-sun",
+  sentence:"Just someone among trillions of stars, and still the only sun.",
   lines:["NOT A COLOR IN NO BOX","LIKE SO MANY… JUST SOMEONE.","LIKE THERE ARE TRILLIONS OF STARS","AND THERE IS ONLY ONE SUN"],
   words:{
     color:"Not a colour in a box: the soul declines the crayon set's theory of identity — pre-named, wax-fixed, arranged for sale.",
@@ -490,6 +607,8 @@ const POEMS = [
     sun:"The sun is not the greatest star; it is the near one. All love is astronomy resolved the same way — not by ranking, but by proximity."
   }},
 { title:"puzzle",
+  face:"boy-branches",
+  sentence:"Circumstances are only puzzle pieces for an image you must imagine and create.",
   lines:["CIRCUMSTANCES ARE JUST THERE","PUZZLE PIECES FOR YOUR FATE","THE FINAL IMAGE!? WHO KNOWS..","IMAGINE IT! CREATE"],
   words:{
     circumstances:"Circumstances lie on the table, face up, unbossed and unbossing. They are inventory, not instruction.",
@@ -498,6 +617,8 @@ const POEMS = [
     create:"The poem's last word is not a wish but a commission. Imagination drafts; creation signs; the universe, quietly, countersigns."
   }},
 { title:"depths",
+  face:"man-young",
+  sentence:"The depths of reality open where human and divine interplay.",
   lines:["TO GET INTO THE DEPTHS OF REALITY","BY NAVIGATING THE WAY","BETWEEN HUMAN AND DIVINE","FINDING WHERE THESE INTERPLAY"],
   words:{
     depths:"Reality keeps its depths for the unhurried. The surface is all it shows to speed; slowness is the only diving bell.",
@@ -506,6 +627,8 @@ const POEMS = [
     interplay:"Where the two currents meet and braid — that is the dwelling place. Not human, not divine, but the conversation between them, going on forever, in you."
   }},
 { title:"art",
+  face:"woman-roots",
+  sentence:"Led by sensitivity and heart, a whole life becomes one work of art.",
   lines:["LED BY REFINED SENSITIVITY","THE ATTUNED CHOOSING OF THE HEART","OUR WHOLE LIFE AS SELF EXPRESSION","A SINGULAR WORK OF ART"],
   words:{
     sensitivity:"Sensitivity refined is the artist's instrument turned upon the days themselves. To feel precisely is already a moral act.",
@@ -514,6 +637,8 @@ const POEMS = [
     art:"One work per soul, unsigned until the end, exhibited continuously whether we mean it or not. The reviews are written in the faces around us."
   }},
 { title:"second",
+  face:"elder-frost",
+  sentence:"When your heart says no, imagine it's your second life and don't repeat it.",
   lines:["WHEN YOU'RE ABOUT TO FUCK UP","AND YOUR HEART SAYS \"THAT'S NOT IT!\"","IMAGINE IT'S YOUR SECOND LIFE","AND DO NOT REPEAT THAT SHIT"],
   words:{
     heart:"The heart's 'that's not it' arrives before all reasons, the way smoke precedes the naming of fire. It is not an argument; it is an alarm.",
@@ -522,6 +647,8 @@ const POEMS = [
     repeat:"Most wreckage is a repetition. The heart keeps the original recording, and winces first, and is almost never wrong."
   }},
 { title:"moment",
+  face:"child-curls",
+  sentence:"Every moment is sufficient, and what we call evolution is continuous creation.",
   lines:["EVERY MOMENT IS SUFFICIENT","OUTSIDE OUR MINDS FABRICATION","ALL THAT WE CALLED EVOLUTION","AS A CONTINUOUS CREATION"],
   words:{
     moment:"Sufficient: the moment lacks nothing and never has. Scarcity is a rumour the mind circulates to keep itself employed.",
@@ -530,6 +657,8 @@ const POEMS = [
     creation:"Creation did not conclude; it continues. The universe is not being maintained but being composed — and this measure of the music is you."
   }},
 { title:"measure",
+  face:"cats-leap",
+  sentence:"Unless I merge with you, I measure what you do, never what you are.",
   lines:["IF I DO NOT MERGE WITH YOU","I CAN ONLY GET AS FAR","AS TO MEASURE WHAT YOU DO","NEVER REACHING WHAT YOU ARE"],
   words:{
     merge:"Merging is the tariff of true knowledge. All understanding kept at a distance is surveillance, however affectionate.",
@@ -538,6 +667,8 @@ const POEMS = [
     are:"Doing is public; being is by invitation. The whole poem is an acceptance letter, signed in advance."
   }},
 { title:"empire",
+  face:"man-branches",
+  sentence:"The Fifth Empire, the last, is a kingdom of love immune to dominance.",
   lines:["THE 5TH AND THE LAST EMPIRE","KINGDOM OF SURROUNDING LOVE","IMMUNE TO THE PESTS OF DOMINANCE","HUMAN RACE RISING ABOVE"],
   words:{
     empire:"The Fifth Empire — Vieira's prophecy, Pessoa's fever — arriving here without armies: the last empire conquers nothing, because it is made of embrace.",
@@ -546,6 +677,8 @@ const POEMS = [
     rising:"The species' next territory appears on no map. It is altitude of conduct — measured not in miles gained but in gentleness sustained."
   }},
 { title:"patience",
+  face:"elder-braids",
+  sentence:"You can't force greatness; patience invites the sublime.",
   lines:["ACCEPT THE NATURAL RHYTHMS","WE HAVE NO CONTROL OVER TIME","CAN'T FORCE GREATNESS TO HAPPEN","PATIENCE INVITES THE SUBLIME"],
   words:{
     rhythms:"The natural rhythms take no requests. Wisdom is the art of dancing beautifully to a drummer one did not hire and cannot see.",
@@ -555,6 +688,8 @@ const POEMS = [
     sublime:"The sublime keeps its own calendar and has never once been early or late. It comes where it is not grasped at — like sleep, like grace, like doves."
   }},
 { title:"ecstatic",
+  face:"woman-sun",
+  sentence:"The ecstatic carries you beyond the stars, to somewhere deep inside you.",
   lines:["THE ECSTATIC IS ANIMALISTIC","ANSWERS WILL EMERGE… YOU KNEW!","TAKES YOU OUT BEYOND THE STARS","SOMEWHERE DEEP INSIDE OF YOU"],
   words:{
     ecstatic:"Ecstasy is older than language — the body's native liturgy. The intellect may attend, but only as a guest, and it must remove its shoes.",
@@ -564,6 +699,8 @@ const POEMS = [
     inside:"The longest journey runs inward. The explorers of that country all report the same paradox: the further in, the wider it becomes."
   }},
 { title:"vibrating",
+  face:"youth-cables",
+  sentence:"Tempering our opposites, rising to meet vibrates higher than winning.",
   lines:["TEMPERING OUR OPPOSITE FLUXES","WE FEEL… AS THE WORLD KEEPS SPINNING","THE ENERGY OF RISING TO MEET","VIBRATING HIGHER THAN WINNING"],
   words:{
     tempering:"Steel and music are made the same way: heat, tension, and the refusal to break. So are souls; the forge is discreetly called a life.",
@@ -572,6 +709,8 @@ const POEMS = [
     winning:"To vibrate higher than winning: victory is a plateau, resonance a climb without summit. One ends with a trophy; the other does not end."
   }},
 { title:"river",
+  face:"elder-halo",
+  sentence:"The Fifth Empire awaits where beauty, goodness and truth grow in all hearts.",
   lines:["IN EVERY HEARTS SILENT CALLS","AS BEAUTY, GOODNESS , TRUTH, GROWS","FIFTH EMPIRE AWAITS US ALL,","WHERE OUR FREEDOM RIVER FLOWS"],
   words:{
     hearts:"In every heart the same silent call, unorganized and unanimous — a congregation that has never met, praying in one direction.",
