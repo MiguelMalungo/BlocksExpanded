@@ -1,8 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════
    BLOCKS — grains of ink.
-   Every portrait is read into a few hundred thousand grains. Black
-   grains are the ink, cream grains the highlights. Moving to another
-   portrait sends each grain to its place in the next one.
+   Every picture is read into a few hundred thousand grains: its
+   plate. Black grains are the ink, cream grains the highlights.
+   A cut sets the same grains somewhere else — on lines, on rings,
+   in shifted blocks, down long strings — and can give way to the
+   picture as it was made. Moving on sends each grain to its place
+   in the next picture.
    WebGL2, no libraries.
 
    Ink.create(canvas, options) → engine, or null when the browser
@@ -213,11 +216,10 @@ function create(canvas, opts) {
   work.width = work.height = G;
   const wctx = work.getContext('2d', { willReadFrequently: true });
   const cache = new Map();
+  const seeded = seed => { let s = seed | 0; return () => { s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x9E3779B9 | 0; return ((s ^ (s >>> 13)) >>> 0)/4294967296; }; };
 
-  function grainsFrom(img, mayMirror) {
-    wctx.clearRect(0, 0, G, G);
-    wctx.drawImage(img, 0, 0, G, G);
-    const px = wctx.getImageData(0, 0, G, G).data;
+  /* the plate: every grain of a picture in its true place */
+  function plateFrom(px, mayMirror) {
     /* the paper colour is read from the rim of the picture: of a ring of small
        patches the reddest is bare paper, since ink and white are both less red */
     let br = 0, bb = 0, best = -1;
@@ -259,11 +261,24 @@ function create(canvas, opts) {
        round when that edge would fall in the middle of the page, so the mass
        meets the edge of the page instead of stopping in mid-air */
     const flip = !!mayMirror && left > .008*n && left > 2*right;
+
+    /* where the sun is, where the weight of the figure is, and where the face is */
+    let da = 0, dx = 0, dy = 0, ma = 0, mx = 0, my = 0;
+    for (let by = 0; by < Q; by++) for (let bx = 0; bx < Q; bx++) {
+      const b = by*Q + bx, w = wide[b]*wide[b];
+      if (disc[b] > .6) { da++; dx += bx; dy += by; }
+      ma += w; mx += w*bx; my += w*by;
+    }
+    const toX = v => ((v + .5)/Q*2 - 1)*(flip ? -1 : 1), toY = v => 1 - (v + .5)/Q*2;
+    const sun = da*q*q > .004*n ? { x: toX(dx/da), y: toY(dy/da), r: Math.sqrt(da*q*q/Math.PI)/G*2 } : null;
+    const centre = ma ? { x: toX(mx/ma), y: toY(my/ma) } : { x: 0, y: 0 };
+    const focus = sun ? { x: sun.x, y: sun.y > .45 ? .30 : sun.y } : centre;
+
     const scale = Math.min(1, N*.985/sum);
     const H = hilbert(G);
     const live = new Float32Array(N*4);
-    let m = 0, s = 987654321;
-    const rnd = () => { s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x9E3779B9 | 0; return ((s ^ (s >>> 13)) >>> 0)/4294967296; };
+    let m = 0;
+    const rnd = seeded(987654321);
     for (let d = 0; d < n && m < N; d++) {
       const i = H[d], w = ink[i] + acc[i];
       if (w <= 0) continue;
@@ -283,30 +298,25 @@ function create(canvas, opts) {
       live[m*4 + 3] = cream;
       m++;
     }
-    /* spread the grains over every slot; the slots left over sleep on a
-       neighbour until a darker picture needs them */
-    const out = new Float32Array(N*STRIDE);
-    let last = -1;
-    for (let j = 0; j < N; j++) {
-      const k = m ? Math.min(m - 1, Math.floor(j*m/N)) : 0;
-      out[j*5] = live[k*4]; out[j*5 + 1] = live[k*4 + 1]; out[j*5 + 2] = live[k*4 + 2];
-      out[j*5 + 3] = (m && k !== last) ? 1 : 0;
-      out[j*5 + 4] = live[k*4 + 3];
-      last = k;
-    }
-    return { data: out, grains: m };
+    return { live, m, sun, centre, focus };
   }
 
   function load(src) {
     const mayMirror = S.mirror, key = src + (mayMirror ? '|turned' : '');
     if (cache.has(key)) { const hit = cache.get(key); cache.delete(key); cache.set(key, hit); return hit; }
-    /* keep only the last few pictures as grains; the others are read again when needed */
+    /* keep only the last few plates; the others are read again when needed */
     while (cache.size >= 7) cache.delete(cache.keys().next().value);
     const p = new Promise((resolve, reject) => {
       const img = new Image();
       img.decoding = 'async';
       img.onload = () => {
-        const run = () => { try { resolve(grainsFrom(img, mayMirror)); } catch (err) { reject(err); } };
+        const run = () => {
+          try {
+            wctx.clearRect(0, 0, G, G);
+            wctx.drawImage(img, 0, 0, G, G);
+            resolve(plateFrom(wctx.getImageData(0, 0, G, G).data, mayMirror));
+          } catch (err) { reject(err); }
+        };
         (window.requestIdleCallback || (f => setTimeout(f, 0)))(run, { timeout: 400 });
       };
       img.onerror = () => reject(new Error('could not load ' + src));
@@ -316,14 +326,107 @@ function create(canvas, opts) {
     p.catch(() => cache.delete(key));
     return p;
   }
+  /* a word set in the display face, as a plate of its own */
+  function textPlate(text, family) {
+    const face = '"' + (family || 'Sofia Sans Extra Condensed') + '", "Arial Narrow", sans-serif';
+    wctx.fillStyle = 'rgb(226,71,28)'; wctx.fillRect(0, 0, G, G);
+    wctx.fillStyle = 'rgb(18,10,7)'; wctx.textAlign = 'center'; wctx.textBaseline = 'alphabetic';
+    let size = G*.5;
+    wctx.font = '400 ' + size + 'px ' + face;
+    size = Math.min(G*.9, size*G*.92/Math.max(1, wctx.measureText(text).width));
+    wctx.font = '400 ' + size + 'px ' + face;
+    wctx.fillText(text, G/2, G/2 + size*.355);
+    return plateFrom(wctx.getImageData(0, 0, G, G).data, false);
+  }
+
+  /* ── the cuts ───────────────────────────────────────────────
+     A cut takes the grains of a plate and sets them somewhere else:
+     onto lines, onto rings, into shifted blocks, down long strings.
+     Nothing is added and nothing is lost — it is the same ink. */
+  const CUTS = ['plain', 'strata', 'rain', 'rings', 'blocks', 'strings', 'wind', 'fall', 'void', 'echo', 'stars'];
+  function arrange(plate, cut, seed) {
+    const out = new Float32Array(N*STRIDE), live = plate.live, m = plate.m;
+    const R = seeded((seed | 0)*40503 + 977), P = S.page;
+    const fx = plate.focus.x, fy = plate.focus.y;
+    const rx = plate.sun ? plate.sun.x : fx, ry = plate.sun ? plate.sun.y : fy;
+    const wob = R()*6.2832;
+    let step = .03, cols = 1, rows = 1, cells = null, edges = null, shift = null;
+    if (cut === 'strata' || cut === 'rain') step = .030 + R()*.012;
+    else if (cut === 'rings') step = .034 + R()*.012;
+    else if (cut === 'blocks') {
+      cols = 4 + (R()*2 | 0); rows = 4 + (R()*3 | 0); cells = [];
+      for (let i = 0; i < cols*rows; i++) {
+        const far = R() < .2, along = R() < .5, amt = far ? (.10 + R()*.12)*(R() < .5 ? -1 : 1) : (R() - .5)*.05, k = R();
+        cells.push({ dx: along ? amt : (R() - .5)*.04, dy: along ? (R() - .5)*.04 : amt, kind: k < .46 ? 0 : k < .64 ? 1 : k < .78 ? 2 : k < .88 ? 3 : 4 });
+      }
+    } else if (cut === 'strings') {
+      edges = [-1.001]; shift = [];
+      let x = -1, sgn = R() < .5 ? 1 : -1;
+      while (x < 1) {
+        x = Math.min(1.001, x + .05 + R()*.17); edges.push(x);
+        shift.push(R() < .3 ? 0 : sgn*(.05 + R()*.19)); sgn = -sgn;
+      }
+    }
+    let last = -1;
+    for (let j = 0; j < N; j++) {
+      const k = m ? Math.min(m - 1, Math.floor(j*m/N)) : 0, o = j*STRIDE, s = k*4;
+      let x = live[s], y = live[s + 1], z = live[s + 2], c = live[s + 3], on = (m && k !== last) ? 1 : 0;
+      last = k;
+      const u1 = rand[s], u2 = rand[s + 1], u3 = rand[s + 2];
+      if (cut === 'strata') {                         // the figure ruled into lines that rise over its weight
+        const l = Math.round(y/step)*step; y = l + (y - l)*.32 + z*.42;
+      } else if (cut === 'rain') {                    // ruled downward, with threads that fall to the foot of the page
+        const l = Math.round(x/step)*step; x = l + (x - l)*.32;
+        if (u1 < .07) { y -= u2*u2*(1.2 + y - P.b); z *= .3; }
+      } else if (cut === 'rings') {                   // rings spreading from the sun
+        const dx = x - rx, dy = y - ry, r = Math.hypot(dx, dy) + 1e-6, l = Math.round(r/step)*step, r2 = l + (r - l)*.32;
+        x = rx + dx/r*r2; y = ry + dy/r*r2;
+      } else if (cut === 'blocks') {                  // cut into blocks, each one set a little differently
+        const ci = Math.min(cols - 1, Math.max(0, ((x + 1)*.5*cols) | 0)), ri = Math.min(rows - 1, Math.max(0, ((y + 1)*.5*rows) | 0)), cell = cells[ri*cols + ci];
+        const bx = (ci + .5)/cols*2 - 1, by = (ri + .5)/rows*2 - 1;
+        let lx = (x - bx)*.88, ly = (y - by)*.88;
+        if (cell.kind === 1) { const l = Math.round(ly/.03)*.03; ly = l + (ly - l)*.3; }
+        else if (cell.kind === 2) { const l = Math.round(lx/.03)*.03; lx = l + (lx - l)*.3; }
+        else if (cell.kind === 3) c = 1 - c;
+        else if (cell.kind === 4 && u3 > .3) on = 0;
+        x = bx + lx + cell.dx; y = by + ly + cell.dy; z *= .6;
+      } else if (cut === 'strings') {                 // ribbons slipped up and down, hung on strings that leave the page
+        let b = 0;
+        while (b < shift.length - 1 && x > edges[b + 1]) b++;
+        if (u1 < .075) { x = edges[b] + (u2 - .5)*.003; y = P.b - .15 + u3*(P.t - P.b + .3); z = 0; c = 0; }
+        else y += shift[b];
+      } else if (cut === 'wind') {                    // one side carried off across the page
+        const edge = -.15 + .22*Math.sin(y*3.1 + wob), t = Math.min(1, Math.max(0, (x - edge)/.9)), a = t*t*u1*u1*(1.4 + P.r);
+        x += a; y += a*(u2 - .5)*.16 + .03*a*Math.sin(x*5 + wob); z += a*.08;
+      } else if (cut === 'fall') {                    // the lower part let go
+        const edge = .12 + .2*Math.sin(x*3.3 + wob), t = Math.min(1, Math.max(0, (edge - y)/.9)), a = t*t*u1*u1*(1.4 - P.b);
+        y -= a; x += a*(u2 - .5)*.07; z += a*.05;
+      } else if (cut === 'void') {                    // the face gathered into a ring around nothing
+        const dx = x - fx, dy = y - fy, r = Math.hypot(dx, dy), Rv = .29;
+        if (r < Rv) { const r2 = Rv + (u1 - .35)*.032, d = r > 1e-4 ? r : 1e-4; x = fx + dx/d*r2; y = fy + dy/d*r2; z = .16; }
+      } else if (cut === 'echo') {                    // the same figure three times over
+        const g = k & 3;
+        if (g === 0) { x = x*.9 - .34; y *= .9; z *= .5; } else if (g === 1) { x = x*.9 + .34; y *= .9; z *= .5; }
+      } else if (cut === 'stars') {                   // most of the ink let out into the sky
+        if (u1 > .17) {
+          const a = u2*6.2832, rr = Math.sqrt(u3)*2.4;
+          x = fx + Math.cos(a)*rr*1.2; y = fy + Math.sin(a)*rr; z = (rand[s + 3] - .5)*.6;
+          if (rand[s + 3] > .15) on = 0;
+        }
+      }
+      out[o] = x; out[o + 1] = y; out[o + 2] = z; out[o + 3] = on; out[o + 4] = c;
+    }
+    return out;
+  }
 
   /* ── state ──────────────────────────────────────────────── */
   const S = {
     t: 0, m: 1, moving: false, t0: 0, dur: 2.8, calm: 0,
     rect: [0, 0, 1, 1], pt: 2, tilt: 1, bleed: [0, 0, 0, 0], fade: [0, 0, 0, 0],
+    page: { l: -1, r: 1, b: -1, t: 1 }, glide: null,
     ptr: [9, 9], ptrS: [9, 9], ptrK: 0, ptrGoal: 0, lean: [0, 0], leanS: [0, 0],
     ink: [0.078, 0.043, 0.031], cream: [0.965, 0.894, 0.827],
-    token: 0, shown: null, mirror: false,
+    token: 0, cur: null, mirror: false,
   };
   let cw = 0, ch = 0, dpr = 1;
 
@@ -358,16 +461,34 @@ function create(canvas, opts) {
     gl.bindBuffer(gl.ARRAY_BUFFER, null);
     S.m = 0; S.moving = true; S.t0 = -1; S.dur = dur;        // the clock starts with the first frame that is actually drawn
   }
-  /* show a portrait; resolves with its number of grains once it starts to form */
+  /* show a picture in a given cut; resolves with its number of grains once it starts to form */
   function show(src, o) {
     o = o || {};
     const token = ++S.token;
-    return load(src).then(g => {
+    return load(src).then(plate => {
       if (token !== S.token) return null;
-      S.shown = src;
-      moveTo(g.data, o.dur || 2.8);
-      return g.grains;
+      const cut = CUTS.indexOf(o.cut) > 0 ? o.cut : 'plain';
+      S.cur = { src, plate, cut, seed: o.seed || 1, whole: cut === 'plain' };
+      moveTo(arrange(plate, cut, S.cur.seed), o.dur || 2.8);
+      return plate.m;
     });
+  }
+  function showText(text, o) {
+    o = o || {};
+    ++S.token;
+    const plate = textPlate(text, o.family);
+    S.cur = { src: null, plate, cut: 'plain', seed: 1, whole: true };
+    moveTo(arrange(plate, 'plain', 1), o.dur || 2.4);
+    return plate.m;
+  }
+  /* the cut gives way to the picture as it was made, or comes back */
+  function reveal(on, dur) {
+    const c = S.cur;
+    on = !!on;
+    if (!c || c.cut === 'plain' || c.whole === on) return false;
+    c.whole = on;
+    moveTo(arrange(c.plate, on ? 'plain' : c.cut, c.seed), dur || 1.2);
+    return true;
   }
 
   function resize() {
@@ -375,18 +496,27 @@ function create(canvas, opts) {
     const w = Math.max(2, Math.round(canvas.clientWidth*dpr)), h = Math.max(2, Math.round(canvas.clientHeight*dpr));
     if (w !== cw || h !== ch) { cw = canvas.width = w; ch = canvas.height = h; }
   }
-  /* where the square picture sits, in CSS pixels of the canvas */
-  function place(x, y, size) {
+  /* where the square picture sits, in CSS pixels of the canvas; with a
+     duration it glides there instead of jumping */
+  function place(x, y, size, dur) {
     const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
-    S.rect = [(x + size/2)/w*2 - 1, 1 - (y + size/2)/h*2, size/w, size/h];
+    const rect = [(x + size/2)/w*2 - 1, 1 - (y + size/2)/h*2, size/w, size/h];
+    const pt = Math.max(1.3, size*Math.min(window.devicePixelRatio || 1, 2)/G*1.58);
+    if (dur && S.box) S.glide = { from: S.rect.slice(), to: rect, ptFrom: S.pt, ptTo: pt, t0: -1, dur };
+    else { S.rect = rect; S.pt = pt; S.glide = null; }
     S.box = [x, y, size];
-    /* distance from each edge of the picture to the edge of the page, in picture units */
+    /* the edges of the page, in the units of the picture */
+    S.page = { l: -1 - 2*x/size, r: 1 + 2*(w - x - size)/size, b: -1 - 2*(h - y - size)/size, t: 1 + 2*y/size };
+    /* distance from each edge of the picture to the edge of the page */
     const gaps = [x, w - (x + size), h - (y + size), y].map(g => Math.max(0, g)/size*2);
     S.bleed = gaps.map(g => g <= .5 ? (g + .09)/.06 : 0);
     S.fade = gaps.map(g => g <= .5 ? 0 : 1);
     const mirror = S.fade[0] === 1;
-    if (mirror !== S.mirror) { S.mirror = mirror; if (S.shown) show(S.shown, { dur: 1.6 }); }
-    S.pt = Math.max(1.3, size*Math.min(window.devicePixelRatio || 1, 2)/G*1.58);
+    if (mirror !== S.mirror) {
+      S.mirror = mirror;
+      const c = S.cur;
+      if (c && c.src) show(c.src, { cut: c.whole ? 'plain' : c.cut, seed: c.seed, dur: 1.6 });
+    }
   }
   function pointer(x, y, on) {
     if (!S.box) return;
@@ -405,6 +535,14 @@ function create(canvas, opts) {
       if (S.t0 < 0) S.t0 = t;
       S.m = Math.min(1, (t - S.t0)/S.dur);
       if (S.m >= 1) S.moving = false;
+    }
+    if (S.glide) {
+      const g = S.glide;
+      if (g.t0 < 0) g.t0 = t;
+      const k = Math.min(1, (t - g.t0)/g.dur), e = k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3)/2;
+      for (let i = 0; i < 4; i++) S.rect[i] = g.from[i] + (g.to[i] - g.from[i])*e;
+      S.pt = g.ptFrom + (g.ptTo - g.ptFrom)*e;
+      if (k >= 1) S.glide = null;
     }
     const k = Math.min(1, dt*6);
     if (S.ptrS[0] > 8) { S.ptrS[0] = S.ptr[0]; S.ptrS[1] = S.ptr[1]; }
@@ -440,7 +578,7 @@ function create(canvas, opts) {
   function stop() { cancelAnimationFrame(raf); raf = 0; }
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
 
-  return { count: N, state: S, load, show, place, pointer, start, stop, frame, resize };
+  return { count: N, cuts: CUTS, state: S, load, show, showText, reveal, place, pointer, start, stop, frame, resize };
 }
 
 window.Ink = { create };

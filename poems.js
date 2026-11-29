@@ -1,8 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════
    BLOCKS — poems by Miguel Ferraz Guedes, in book order.
    Each poem: { title    — one word, given for this edition,
-                face     — the portrait the ink forms for it: the name
-                           of a picture in the faces folder,
+                face     — the picture the ink forms for it: the name of
+                           a file in the faces folder,
+                cut      — how the ink is first set before it resolves
+                           into the picture: plain, strata, rain, rings,
+                           blocks, strings, wind, fall, void, echo, stars,
                 sentence — the poem distilled to one sentence; this is
                            what the site shows,
                 lines    — the poem exactly as printed in the book
@@ -13,6 +16,7 @@
 const POEMS = [
 { title:"sail",
   face:"woman-sun",
+  cut:"strata",
   sentence:"Sail beyond truth and you will find love.",
   lines:["AND SAIL AN OCEAN OF YOUTH","PUSHING BELOW AS ABOVE","MY JOURNEY´S EFFORTS FOUND TRUTH","AND PASSING TRUTH I FOUND LOVE"],
   words:{
@@ -24,6 +28,7 @@ const POEMS = [
   }},
 { title:"actions",
   face:"youth-cables",
+  cut:"strings",
   sentence:"Only actions make my energy real; the rest is pretending.",
   lines:["MY ACTIONS MATERIALIZING","THE ENERGY MY BEING'S SENDING","OTHERWISE ALL BECOMES NOTHING","I'M JUST ACTING ON PRETENDING"],
   words:{
@@ -35,6 +40,7 @@ const POEMS = [
   }},
 { title:"truths",
   face:"elder-sun",
+  cut:"rings",
   sentence:"We invent coherence, call it truths, and go on knowing nothing.",
   lines:["WE CALL IT TRUTHS AND INVENT","COHERENCE WITHIN A RING","PHILOSOPHIZING, IMAGINING…","TO KNOW, NOT KNOWING A THING"],
   words:{
@@ -46,6 +52,7 @@ const POEMS = [
   }},
 { title:"play",
   face:"boy-fair",
+  cut:"blocks",
   sentence:"Life is too serious to be taken as anything but play.",
   lines:["THE CREATION COSMIC CYCLE","I CHOOSE TO JOIN IN EACH DAY","LIFE IS A SERIOUS MATTER","I SHOULD TAKE IT AS PURE PLAY"],
   words:{
@@ -57,6 +64,7 @@ const POEMS = [
   }},
 { title:"heaven",
   face:"woman-reach",
+  cut:"fall",
   sentence:"I want this earth too much to ever arrive in heaven.",
   lines:["HOW WILL I ARRIVE IN HEAVEN","THAT EXPECTED DAY AND SUCH","THAT I NEVER STOP TO SIN","ON THIS EARTH I WANT SO MUCH"],
   words:{
@@ -68,6 +76,7 @@ const POEMS = [
   }},
 { title:"sprout",
   face:"girl-sun",
+  cut:"wind",
   sentence:"Bury the points you've made and let each moment sprout a new you.",
   lines:["BURY ALL THE POINTS YOU'VE MADE","AND SPROUT A NEW POINT OF VIEW","EXPRESSING ALONG THIS JOURNEY","AT EACH MOMENT A NEW YOU"],
   words:{
@@ -79,6 +88,7 @@ const POEMS = [
   }},
 { title:"prism",
   face:"eye-woman",
+  cut:"echo",
   sentence:"The world is light through my prism, as wide as my vision.",
   lines:["AS THE LIGHT SOURCE STRIKES MY PRISM","I PROJECT MY WORLD AND MOMENTS","CREATING KALEIDOSCOPICALLY","AS WIDE AS MY VISION OPENS"],
   words:{
@@ -90,6 +100,7 @@ const POEMS = [
   }},
 { title:"cat",
   face:"cats-leap",
+  cut:"plain",
   sentence:"My cat needs no name, no stories and no philosophy to be fulfilled.",
   lines:["MY CAT NEVER TOLD HIS NAME","OUR STORIES FOR HIM DO NOT MATTER","NOT KNOWING MATHS OR PHILOSOPHY","HE FULFILLS HIMSELF WAY BETTER"],
   words:{
@@ -101,6 +112,7 @@ const POEMS = [
   }},
 { title:"ego",
   face:"man-sun",
+  cut:"void",
   sentence:"The ego takes you far and leaves you there alone.",
   lines:["THIS NEED FOR THE UPPER HAND","LIKE A DOG GUARDING THE BONE.","DEAR EGO YOU TOOK ME THIS FAR","BUT YOU LEFT ME HERE!.. ALONE"],
   words:{
@@ -112,6 +124,7 @@ const POEMS = [
   }},
 { title:"story",
   face:"woman-cables",
+  cut:"strings",
   sentence:"Don't get attached to your truths: you are a story telling machine.",
   lines:["DON'T GET TOO ATTACHED TO TRUTHS","OR WHAT YOU BELIEVE YOU'VE SEEN","NEVER FORGET WHAT YOU ARE","A STORY TELLING MACHINE"],
   words:{
@@ -123,6 +136,7 @@ const POEMS = [
   }},
 { title:"coin",
   face:"woman-branches",
+  cut:"rings",
   sentence:"Toss a coin and, before it lands, your heart already knows.",
   lines:["PLACE THE TWO OPTIONS SIDE BY SIDE","A PREFERENCE IS CLEAR AND TRANSPIRES","IF NOT TOSS A COIN AND BEFORE LANDING","YOU'LL KNOW WHAT YOUR HEART DESIRES"],
   words:{
@@ -134,6 +148,7 @@ const POEMS = [
   }},
 { title:"search",
   face:"man-branches",
+  cut:"stars",
   sentence:"Fountains, mantras, church and science are all one inner search.",
   lines:["SAME I THAT THROWS COINS IN FOUNTAINS","SINGS MANTRAS AND KNEELS IN CHURCH","GETS AMAZED BY ARTS AND SCIENCE","ROAMS THE WORLD IN INNER SEARCH"],
   words:{
@@ -145,6 +160,7 @@ const POEMS = [
   }},
 { title:"garden",
   face:"woman-roots",
+  cut:"blocks",
   sentence:"Keep weeding opinions from your garden until the inner voice speaks.",
   lines:["IM WEEDING ALL THOSE OPINIONS","GROWN IN MY GARDEN OF CHOICE","TELLING ME OF GOODS AND EVILS","SHUTTING OFF MY INNER VOICE"],
   words:{
@@ -156,6 +172,7 @@ const POEMS = [
   }},
 { title:"dreaming",
   face:"man-young",
+  cut:"echo",
   sentence:"Am I the dreamer of a god, or the dream of a goddess?",
   lines:["LIVING. DREAMING. THINKING. WONDERING","WHAT AM I?  WHAT IS TO BE?","DO I IMAGINE A GOD?","OR THE GODDESS IS DREAMING ME?"],
   words:{
@@ -167,6 +184,7 @@ const POEMS = [
   }},
 { title:"moon",
   face:"elder-braids",
+  cut:"rings",
   sentence:"Describe future bliss in the present tense and craft it accepting what is.",
   lines:["THE MOON OFFERED ME THIS TASK","SEE A FUTURE WORLD OF BLISS","DESCRIBE IT IN PRESENT TENSE","CRAFT IT ACCEPTING WHAT IS"],
   words:{
@@ -178,6 +196,7 @@ const POEMS = [
   }},
 { title:"love",
   face:"woman-crown",
+  cut:"wind",
   sentence:"Complete love is love loving itself: unspoken, so forget I said so.",
   lines:["FOR A LOVE COMPLETE AND TOTAL","LOVE LOVING ITSELF SHOULD OCCUR","THE LOVER LOVING IN THE LOVED ONE","THE LOVER THAT LOVES HIM OR HER","AND BOTH BE LOVING IN THEMSELVES","THE LOVER THEIR LOVERS LOVE","AND SINCE LOVE STRIKES UNSPOKEN","I'LL FORGET ALL THE ABOVE"],
   words:{
@@ -190,6 +209,7 @@ const POEMS = [
   }},
 { title:"source",
   face:"boy-branches",
+  cut:"rain",
   sentence:"Creativity is a source never sealed, so unbolt perception and the answers appear.",
   lines:["CREATIVITY IS ALWAYS THERE","THE SOURCE WILL NEVER BE SEALED","UNBOLT THE DOORS OF PERCEPTION","AND ANSWERS WILL BE REVEALED"],
   words:{
@@ -201,6 +221,7 @@ const POEMS = [
   }},
 { title:"alive",
   face:"elder-halo",
+  cut:"rings",
   sentence:"Be so alive that life still shines in death.",
   lines:["LIFE FOR ME IS SUCH A LOVE","MY LOVE FOR LIFE I MUST SHOUT","WELL ALIVE WHEN DEATH MAY COME","IN DEATH ITSELF LIFE SHINES OUT"],
   words:{
@@ -212,6 +233,7 @@ const POEMS = [
   }},
 { title:"sailor",
   face:"elder-frost",
+  cut:"strata",
   sentence:"The Portuguese sailor dreams a future past where mankind is freed at last.",
   lines:["YES I'M A SAILOR!.. PORTUGUESE!","I DREAM OF THE FUTURE PAST","WHERE BY THE SEAS SALTY BREEZE","MANKIND WILL BE FREED AT LAST"],
   words:{
@@ -223,6 +245,7 @@ const POEMS = [
   }},
 { title:"road",
   face:"man-branches",
+  cut:"strings",
   sentence:"With no why and little load, we walk into the unknown together as one.",
   lines:["THE UNIVERSE NEVER ASKS WHY","AVOID BRINGING TOO MUCH LOAD","LETS MARCH TILL THE UNKNOWN… TOGETHER","WE ARE ALL ONE UP THIS ROAD"],
   words:{
@@ -234,6 +257,7 @@ const POEMS = [
   }},
 { title:"freedom",
   face:"youth-cables",
+  cut:"wind",
   sentence:"I crave no power, only the freedom to speak truth to it.",
   lines:["I DO CRAVE ANY POWER","JUST FREEDOM SO ME AND YOU","MAY SPEAK TO THE ONES IN POWER","ABOUT WHAT WE THINK ITS TRUE"],
   words:{
@@ -244,6 +268,7 @@ const POEMS = [
   }},
 { title:"change",
   face:"elder-sun",
+  cut:"blocks",
   sentence:"Change is the only constant; when lightning strikes, begin again.",
   lines:["THE ONLY CONSTANT IS CHANGE","OLD WAYS MAY NOT BE THE BEST","IF LIGHTNING FATE STRIKES THIS EASTER","REHASH IT ALL IN THE WEST"],
   words:{
@@ -255,6 +280,7 @@ const POEMS = [
   }},
 { title:"unexpected",
   face:"eye-woman",
+  cut:"rings",
   sentence:"The unexpected quickens the heart and proves the impossible can happen.",
   lines:["UNEXPECTED THINGS DO HAPPEN","WHICH ALWAYS RAISE THE HEARTS BEATINGS","REMINDS US OF POSSIBILITIES","AND OF IMPOSSIBLE MEETINGS"],
   words:{
@@ -266,6 +292,7 @@ const POEMS = [
   }},
 { title:"people",
   face:"elder-braids",
+  cut:"echo",
   sentence:"Finding your people is easy, but treat them as if bound for eternity.",
   lines:["IT'S NOT HARD TO FIND YOUR PEOPLE","BUT TO FEEL AND TREAT THEM RIGHT","LIKE YOU ARE BOUND FOR ETERNITY","AND YES… THERE'S LOVE AT FIRST SIGHT"],
   words:{
@@ -276,6 +303,7 @@ const POEMS = [
   }},
 { title:"rest",
   face:"woman-branches",
+  cut:"strata",
   sentence:"Think less, rest the mind, and visions come to light.",
   lines:["DON'T YOU THINK TOO MUCH MY FRIEND","AND REST THE MIND GOLDEN BRIGHT","ALLOWING IDEAS AND VISIONS","TO BE REVEALED… COME TO LIGHT!"],
   words:{
@@ -287,6 +315,7 @@ const POEMS = [
   }},
 { title:"illusion",
   face:"man-young",
+  cut:"stars",
   sentence:"I sleep well in this illusion, dreamed and watched over by the goddess.",
   lines:["I SLEEP WELL IN THIS ILLUSION","THE GODDESS DREAMS ME TO BE","WELL ALIVE INSIDE OF HER","AND SHE WATCHES OVER ME"],
   words:{
@@ -298,6 +327,7 @@ const POEMS = [
   }},
 { title:"actor",
   face:"man-sun",
+  cut:"blocks",
   sentence:"Control your acting, or the actor will control you.",
   lines:["TO HAVE CONTROL OF YOUR ACTING","AN AMAZING THING TO DO","IT CAN HAPPEN THAT THE ACTOR","WILL TAKE OVER, CONTROLS YOU!"],
   words:{
@@ -308,6 +338,7 @@ const POEMS = [
   }},
 { title:"light",
   face:"woman-sun",
+  cut:"rings",
   sentence:"God does not talk or write; her emanating light keeps me alive.",
   lines:["I DONT BELIEVE GOD CAN TALK","AND IM SURE THAT HE DONT WRITE","JUST THAT WHAT KEEPS ME ALIVE","IS HER EMANATING LIGHT"],
   words:{
@@ -319,6 +350,7 @@ const POEMS = [
   }},
 { title:"king",
   face:"elder-frost",
+  cut:"fall",
   sentence:"Rule yourself as a king, firm and fair, and know when to let go.",
   lines:["DECIDE AS KING. FIRM AND FAIR","FREE… IMMERSED IN NATURES FLOW","YOU WILL HONOR YOUR COMMITMENTS","YOU WILL KNOW WHEN TO LET GO"],
   words:{
@@ -330,6 +362,7 @@ const POEMS = [
   }},
 { title:"woman",
   face:"woman-reach",
+  cut:"strings",
   sentence:"Woman carries her thorn unseen, past death, to where we are all born.",
   lines:["WOMAN: A LOVING SAPTIAL DREAMING BEING","THAT CARRIES CROSSES","WITH AN UNCONFESSED MADDENING THORN","SWEET SUFFERING","TAKEN TO A BLACK PLACE… MAN UNSEING,","WHERE DEATH FLIES BY,","THERE WHERE BOYS AND GIRLS COME BORN"],
   words:{
@@ -341,6 +374,7 @@ const POEMS = [
   }},
 { title:"heresy",
   face:"youth-cables",
+  cut:"blocks",
   sentence:"Heresy cuts our chains and turns slaves of fantasy into gods of imagination.",
   lines:["BY WHIPLASHES OF HERESY","THEY CUTTED THE CHAINS OF PERCEPTION","WHERE NO LONGER SLAVES OF FANTASY","BUT GODS OF MAGINATION"],
   words:{
@@ -352,6 +386,7 @@ const POEMS = [
   }},
 { title:"winds",
   face:"woman-roots",
+  cut:"wind",
   sentence:"There are no bad winds for those who flow with events.",
   lines:["LIKE THERE ARE NEVER BAD WINDS","AND YOU KNOW WHERE YOU SHOULD GO","NOT TRYING TO LEAD EVENTS","BUT BEING ONE WITH THEIR FLOW"],
   words:{
@@ -362,6 +397,7 @@ const POEMS = [
   }},
 { title:"thinking",
   face:"woman-cables",
+  cut:"echo",
   sentence:"I think, therefore something may exist that is thinking me.",
   lines:["I THINK THEREFORE SOMETHING MIGHT","EXIST AND BE THINKING ME","THEN I KNOW I AM WHILE THINKING","ME AND ALL AROUND TO BE"],
   words:{
@@ -372,6 +408,7 @@ const POEMS = [
   }},
 { title:"surf",
   face:"boy-fair",
+  cut:"strata",
   sentence:"Stop swimming so hard and surf, for life is perfect with its mistakes.",
   lines:["A FULL FORMED SONG IN A DREAM","SPONTANEOUS DANCE THAT RELEASES","VERY ORDINARY MOMENTS","MAKE FOR GREAT CREATIVE PIECES","NOT READY? HAS ONE MISTAKE?","IT MIGHT BE PERFECT WITH FIVE","SWIMMING TOO HARD TYRES… SINKS","BETTER SURF THE WAVE OF LIFE"],
   words:{
@@ -383,6 +420,7 @@ const POEMS = [
   }},
 { title:"maps",
   face:"woman-branches",
+  cut:"blocks",
   sentence:"Love is on no maps, so wait for the goddess to show you.",
   lines:["WHEN YOU'RE TRYING TO FIND LOVE","MAPS WON'T TELL YOU WHERE IT IS","YOU WAIT FOR THE GODDESS WILL","TO SHOW YOU WHEN SHE WELL PLEASE"],
   words:{
@@ -393,6 +431,7 @@ const POEMS = [
   }},
 { title:"autobiography",
   face:"elder-sun",
+  cut:"void",
   sentence:"What you suppose I am is your autobiography; still, I like to hear it.",
   lines:["IT'S YOUR AUTOBIOGRAPHY","STILL I LIKE TO HEAR YOU. MAN..","IN YOUR OWN WAY AND LIKE, LIKING","THAT WHAT YOU SUPPOSE I AM"],
   words:{
@@ -403,6 +442,7 @@ const POEMS = [
   }},
 { title:"better",
   face:"elder-braids",
+  cut:"rain",
   sentence:"Instead of damning her, improving myself may help her turn out better.",
   lines:["YES THAT ONE I KNOW HER WELL","SHES DAMNED LIKE THE WORST EVER","BUT MAYBE IMPROVING MYSELF","WOULD HELP HER TO TURN OUT BETTER"],
   words:{
@@ -413,6 +453,7 @@ const POEMS = [
   }},
 { title:"forces",
   face:"man-sun",
+  cut:"strings",
   sentence:"Mysterious forces are driving this by a masterplan only the devil knows.",
   lines:["THERE ARE MYSTERIOUS FORCES","DRIVING WHERE THIS WHOLE THING GOES","ACCORDING TO GODS MASTERPLAN","AND THE DEVIL ONLY KNOWS"],
   words:{
@@ -423,6 +464,7 @@ const POEMS = [
   }},
 { title:"muse",
   face:"woman-sun",
+  cut:"stars",
   sentence:"Make room for your muse, but never try to own her.",
   lines:["MAKE ROOM IN YOUR HOUSE FOR YOUR MUSE","THEN LET HER INSPIRE YOU… CHILL!","DON'T TRY TO OWN HER… YOU'LL LOOSE HER","AND ALL SHE COULD MAKE YOU FEEL"],
   words:{
@@ -434,6 +476,7 @@ const POEMS = [
   }},
 { title:"palette",
   face:"child-curls",
+  cut:"blocks",
   sentence:"Life is a moving painting we tune from our palette of experiences.",
   lines:["FROM THIS PALETTE OF EXPERIENCES","AND THE TONES WE'VE BEEN CREATING","WE TUNE TO MAKE THIS UNIQUE","LIFE JUST LIKE A MOVING PAINTING"],
   words:{
@@ -444,6 +487,7 @@ const POEMS = [
   }},
 { title:"channel",
   face:"man-young",
+  cut:"strata",
   sentence:"The universe is always transmitting; set your channel and see the patterns.",
   lines:["THE UNIVERSE IS ALWAYS TRANSMITTING","SET YOUR CHANNEL WITH INTENTION","SIT IN NATURE, RUN IN CROWDS","THERES PATTERNS IN EACH DIMENSION"],
   words:{
@@ -454,6 +498,7 @@ const POEMS = [
   }},
 { title:"part",
   face:"elder-halo",
+  cut:"rings",
   sentence:"All our philosophies and theologies hold only a tiny part of God.",
   lines:["FROM ALL YOUR PHILOSOPHIES","YOUR THEOLOGIES AND ART","EVERYTHING YOU THINK IS GOD","IS OF GOD A TINY PART"],
   words:{
@@ -464,6 +509,7 @@ const POEMS = [
   }},
 { title:"beauty",
   face:"eye-woman",
+  cut:"void",
   sentence:"If beauty is in the eye, love has blinded mine.",
   lines:["IF BEAUTY IS IN THE GAZERS EYE","THEN IM BLINDLY STUNNING AS SUCH","THAT I DON'T KNOW IF YOU'RE BEAUTIFUL","BECAUSE I LOVE YOU TOO MUCH"],
   words:{
@@ -474,6 +520,7 @@ const POEMS = [
   }},
 { title:"faith",
   face:"man-branches",
+  cut:"blocks",
   sentence:"Act your faith: the god you believe in may be what covers God.",
   lines:["MORE THAN IN YOUR GOD BELIEVE","THE FAITH YOU ARE AND YOU ACT","MAYBE THE GOD YOU HAVE FAITH IN","COVERS THE GOD GOD'S IN FACT"],
   words:{
@@ -484,6 +531,7 @@ const POEMS = [
   }},
 { title:"merge",
   face:"elder-frost",
+  cut:"echo",
   sentence:"May I reach the merge of the best futures and the best left behind.",
   lines:["MAY GOD ALLOW ME TO REACH","SUCH PLACE IM TRYING TO FIND","THE MERGE OF THE BEST OF FUTURES","WITH ALL THE BEST LEFT BEHIND"],
   words:{
@@ -494,6 +542,7 @@ const POEMS = [
   }},
 { title:"fate",
   face:"woman-reach",
+  cut:"wind",
   sentence:"To embrace fate is to become all that surrounds me, without losing myself.",
   lines:["EMBRACED MY FATE… RESURRECTED!","CRYSTAL CLEAR I COULD FORESEE","THAT DAY I'LL BELONG TO THAT OTHER","WHICH IS ALL THAT SURROUNDS ME","HUMANS, ANIMALS AND PLANTS","EVEN THE STARS AND THE SEA","YES… I WILL NOT LOOSE MYSELF…","FROM THAT OTHER I WILL BE"],
   words:{
@@ -505,6 +554,7 @@ const POEMS = [
   }},
 { title:"leaves",
   face:"girl-sun",
+  cut:"strata",
   sentence:"Let us restart as two vibrating leaves, listening with our whole bodies.",
   lines:["LET'S RESTART THE CONVERSATION","AS TWO PAIRED VIBRATING LEAVES","LISTENING WITH OUR WHOLE BODIES","SUSPENDING THE DISBELIEFS"],
   words:{
@@ -515,6 +565,7 @@ const POEMS = [
   }},
 { title:"real",
   face:"boy-branches",
+  cut:"plain",
   sentence:"What matters is not to have lived but to live and feel something real.",
   lines:["DOESN'T MATTER TO HAVE LIVED","MATTERS TO LIVE… AND TO FEEL…","SOMETHING IS DIFFERENT OUTSIDE","THEN YOU'RE LIVING… SOMETHING REAL!"],
   words:{
@@ -526,6 +577,7 @@ const POEMS = [
   }},
 { title:"avatar",
   face:"cats-leap",
+  cut:"echo",
   sentence:"Everyone is you under another avatar; love them by loving yourself as you are.",
   lines:["LEARN THAT EVERYONE ELSE IS YOU","UNDER A DIFFERENT AVATAR","LEARN TO LOVE EVERYONE ELSE","BY LOVING YOURSELF! …AS YOU ARE"],
   words:{
@@ -536,6 +588,7 @@ const POEMS = [
   }},
 { title:"vagabond",
   face:"man-sun",
+  cut:"stars",
   sentence:"Call me vagabond, for my god asks no proofs and is in everything that moves.",
   lines:["AM NOT POLITE! IM NOT RUDE!","I´M NEITHER STUPID NOR SMART","JUST A PRODUCT OF THE MEDIUM","WHERE I'VE BEEN RAISED FROM THE START","CALL ME CRAZY, VAGABOND…","A CHRISTIAN, BUDDHIST WHAT NOT","MONARCH, ANARCHO DEMOCRAT","A MIX OF THE GOOD THOSE GOT","OR CALL ME BLASPHEMOUS DEVIL","FOR THE PREACHINGS I DON'T HEAR","I DON'T BELIEVE IN THAT GOD","THAT YOU BARGAIN WITH ON FEAR","WHAT I BELIEVE IS NOT DEFINED","DOES NOT DEMAND ME FOR PROOFS","THE WORLD STANDS IN ITS ETERNITY","IT'S IN EVERYTHING THAT MOVES"],
   words:{
@@ -548,6 +601,7 @@ const POEMS = [
   }},
 { title:"void",
   face:"woman-branches",
+  cut:"void",
   sentence:"Love can fill you at will, yet only the void is real.",
   lines:["LOVE IS THE ULTIMATE ANSWER","AND CAN FILL YOU UP AT WILL","MAY YOU ONE DAY COME TO SEE","THAT ONLY THE VOID IS REAL"],
   words:{
@@ -558,6 +612,7 @@ const POEMS = [
   }},
 { title:"altruisms",
   face:"woman-crown",
+  cut:"strings",
   sentence:"Most of my altruisms were domination dressed as helping.",
   lines:["FOR MOST OF MY ALTRUISMS","HAD GESTURES OF DOMINATION","OBSTRUCTED ON OTHERS LIVING","DESTRUCTIVE HELPING SENSATION"],
   words:{
@@ -568,6 +623,7 @@ const POEMS = [
   }},
 { title:"artist",
   face:"woman-cables",
+  cut:"blocks",
   sentence:"The artist tries to show what we already know but cannot see.",
   lines:["THE ARTIST CAN NOT CONTAIN IT","AND GOES ON TRYING TO SHOW","THAT WHAT WE STILL CANNOT SEE","ALTHOUGH WE ALREADY KNOW"],
   words:{
@@ -578,6 +634,7 @@ const POEMS = [
   }},
 { title:"clouds",
   face:"boy-fair",
+  cut:"stars",
   sentence:"Watch the clouds and stars until they wash away desires and eternalize the hour.",
   lines:["WATCH THE CLOUDS. THE STARS. THE SEA","THEIR COURSES AND HIGHEST POWER","WASH AWAY DUSTY DESIRES","AND ETERNALIZE THE HOUR"],
   words:{
@@ -588,6 +645,7 @@ const POEMS = [
   }},
 { title:"unhide",
   face:"girl-sun",
+  cut:"rain",
   sentence:"I don't transmit light; sometimes I unhide the light in you.",
   lines:["YOU SAY THAT I TRANSMIT LIGHT","BUT THAT IS NOT WHAT I DO","I ONLY, SOMETIMES, JUST MIGHT","UNHIDE THE LIGHT THERE'S IN YOU"],
   words:{
@@ -598,6 +656,7 @@ const POEMS = [
   }},
 { title:"sun",
   face:"elder-sun",
+  cut:"rings",
   sentence:"Just someone among trillions of stars, and still the only sun.",
   lines:["NOT A COLOR IN NO BOX","LIKE SO MANY… JUST SOMEONE.","LIKE THERE ARE TRILLIONS OF STARS","AND THERE IS ONLY ONE SUN"],
   words:{
@@ -608,6 +667,7 @@ const POEMS = [
   }},
 { title:"puzzle",
   face:"boy-branches",
+  cut:"blocks",
   sentence:"Circumstances are only puzzle pieces for an image you must imagine and create.",
   lines:["CIRCUMSTANCES ARE JUST THERE","PUZZLE PIECES FOR YOUR FATE","THE FINAL IMAGE!? WHO KNOWS..","IMAGINE IT! CREATE"],
   words:{
@@ -618,6 +678,7 @@ const POEMS = [
   }},
 { title:"depths",
   face:"man-young",
+  cut:"fall",
   sentence:"The depths of reality open where human and divine interplay.",
   lines:["TO GET INTO THE DEPTHS OF REALITY","BY NAVIGATING THE WAY","BETWEEN HUMAN AND DIVINE","FINDING WHERE THESE INTERPLAY"],
   words:{
@@ -628,6 +689,7 @@ const POEMS = [
   }},
 { title:"art",
   face:"woman-roots",
+  cut:"rings",
   sentence:"Led by sensitivity and heart, a whole life becomes one work of art.",
   lines:["LED BY REFINED SENSITIVITY","THE ATTUNED CHOOSING OF THE HEART","OUR WHOLE LIFE AS SELF EXPRESSION","A SINGULAR WORK OF ART"],
   words:{
@@ -638,6 +700,7 @@ const POEMS = [
   }},
 { title:"second",
   face:"elder-frost",
+  cut:"echo",
   sentence:"When your heart says no, imagine it's your second life and don't repeat it.",
   lines:["WHEN YOU'RE ABOUT TO FUCK UP","AND YOUR HEART SAYS \"THAT'S NOT IT!\"","IMAGINE IT'S YOUR SECOND LIFE","AND DO NOT REPEAT THAT SHIT"],
   words:{
@@ -648,6 +711,7 @@ const POEMS = [
   }},
 { title:"moment",
   face:"child-curls",
+  cut:"plain",
   sentence:"Every moment is sufficient, and what we call evolution is continuous creation.",
   lines:["EVERY MOMENT IS SUFFICIENT","OUTSIDE OUR MINDS FABRICATION","ALL THAT WE CALLED EVOLUTION","AS A CONTINUOUS CREATION"],
   words:{
@@ -658,6 +722,7 @@ const POEMS = [
   }},
 { title:"measure",
   face:"cats-leap",
+  cut:"strata",
   sentence:"Unless I merge with you, I measure what you do, never what you are.",
   lines:["IF I DO NOT MERGE WITH YOU","I CAN ONLY GET AS FAR","AS TO MEASURE WHAT YOU DO","NEVER REACHING WHAT YOU ARE"],
   words:{
@@ -668,6 +733,7 @@ const POEMS = [
   }},
 { title:"empire",
   face:"man-branches",
+  cut:"rain",
   sentence:"The Fifth Empire, the last, is a kingdom of love immune to dominance.",
   lines:["THE 5TH AND THE LAST EMPIRE","KINGDOM OF SURROUNDING LOVE","IMMUNE TO THE PESTS OF DOMINANCE","HUMAN RACE RISING ABOVE"],
   words:{
@@ -678,6 +744,7 @@ const POEMS = [
   }},
 { title:"patience",
   face:"elder-braids",
+  cut:"fall",
   sentence:"You can't force greatness; patience invites the sublime.",
   lines:["ACCEPT THE NATURAL RHYTHMS","WE HAVE NO CONTROL OVER TIME","CAN'T FORCE GREATNESS TO HAPPEN","PATIENCE INVITES THE SUBLIME"],
   words:{
@@ -689,6 +756,7 @@ const POEMS = [
   }},
 { title:"ecstatic",
   face:"woman-sun",
+  cut:"stars",
   sentence:"The ecstatic carries you beyond the stars, to somewhere deep inside you.",
   lines:["THE ECSTATIC IS ANIMALISTIC","ANSWERS WILL EMERGE… YOU KNEW!","TAKES YOU OUT BEYOND THE STARS","SOMEWHERE DEEP INSIDE OF YOU"],
   words:{
@@ -700,6 +768,7 @@ const POEMS = [
   }},
 { title:"vibrating",
   face:"youth-cables",
+  cut:"echo",
   sentence:"Tempering our opposites, rising to meet vibrates higher than winning.",
   lines:["TEMPERING OUR OPPOSITE FLUXES","WE FEEL… AS THE WORLD KEEPS SPINNING","THE ENERGY OF RISING TO MEET","VIBRATING HIGHER THAN WINNING"],
   words:{
@@ -710,6 +779,7 @@ const POEMS = [
   }},
 { title:"river",
   face:"elder-halo",
+  cut:"strata",
   sentence:"The Fifth Empire awaits where beauty, goodness and truth grow in all hearts.",
   lines:["IN EVERY HEARTS SILENT CALLS","AS BEAUTY, GOODNESS , TRUTH, GROWS","FIFTH EMPIRE AWAITS US ALL,","WHERE OUR FREEDOM RIVER FLOWS"],
   words:{
