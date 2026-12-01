@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://miguelmalungo.github.io/BlocksExpanded/sitemap-index.xml
