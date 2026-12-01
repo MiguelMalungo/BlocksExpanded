@@ -1,0 +1,92 @@
+/* DESIGN TOKENS. Values come from DESIGN.md; names are the contract the engine CSS uses. */
+
+@font-face {
+  font-family: 'Science Gothic';
+  src: url('../assets/fonts/science-gothic-100_900-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 200%;
+  font-style: normal;
+  /* The block setting is solved for this face and no other: a fallback would set every line to
+     the wrong width. So the words wait for it (it is preloaded) instead of flashing in another. */
+  font-display: block;
+}
+@font-face {
+  font-family: 'Zodiak';
+  src: url('../assets/fonts/zodiak-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zodiak';
+  src: url('../assets/fonts/zodiak-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zodiak';
+  src: url('../assets/fonts/zodiak-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Georgia set 10.9% larger runs as wide as Zodiak: if the real face arrives late, lines keep
+   their breaks and nothing below them moves. */
+@font-face {
+  font-family: 'Zodiak Fallback';
+  src: local('Georgia');
+  size-adjust: 110.9%;
+}
+
+:root {
+  /* Colour, by role */
+  --c-bg: #e2431c; /* vermilion stock: the page */
+  --c-fg: #0a0908; /* carbon black: ink */
+  --c-paper: #f6f1e7; /* proof white */
+  --c-deep: #b3300f; /* pressed vermilion: under a lifted label */
+  --c-line: rgb(10 9 8 / 0.22);
+  --c-accent: var(--c-paper);
+  --c-curtain: var(--c-fg);
+
+  /* Type */
+  --f-display: 'Science Gothic', 'Arial Black', 'Helvetica Neue', sans-serif;
+  --f-body: 'Zodiak', 'Zodiak Fallback', Georgia, serif;
+  --t-body: clamp(1.0625rem, 1rem + 0.28vw, 1.1875rem);
+  --t-lede: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --t-label: 0.75rem;
+
+  /* The spread */
+  --gut: clamp(34px, 3.7vw, 62px); /* the gutter is the block's thickness */
+  --m: clamp(20px, 3vw, 48px); /* leaf margin */
+  --fy: clamp(16px, 2.2vw, 30px); /* frame labels from the edge */
+  --label-h: 1.875rem;
+  --leaf: 100svh; /* the leaf's length along the gutter */
+
+  /* Shape: a block has corners */
+  --radius: 0px;
+
+  /* Motion */
+  --e-ui: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layers */
+  --z-content: 1;
+  --z-gl: 20;
+  --z-ghost: 10;
+  --z-frame: 50;
+  --z-skip: 100;
+}
+
+/* Tall screens: the leaves stack, picture first, and the gutter lies across. */
+@media (max-aspect-ratio: 11/10) {
+  :root {
+    --gut: clamp(24px, 3.4svh, 38px);
+    --m: clamp(16px, 5vw, 36px);
+    --fy: clamp(12px, 3.4vw, 24px);
+    /* Under the words there is a row of labels the block does not print. The picture leaf is
+       as long as the rest of the words leaf, so the block covers exactly what it prints. */
+    --foot: calc(var(--fy) + var(--label-h) + var(--m) * 0.9);
+    --leaf: calc((100svh - var(--gut) - var(--foot)) / 2);
+  }
+}

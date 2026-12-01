@@ -1,0 +1,439 @@
+/* BLOCKS: the spread, the frame, the block setting. One file, in the order of the page. */
+
+/* ---- The spread: two leaves and a gutter --------------------------------------------------- */
+.spread {
+  --pad-y: calc(var(--fy) + var(--label-h) + var(--m) * 0.75);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--gut) minmax(0, 1fr);
+  grid-template-areas: 'words gutter cut';
+  min-height: 100svh;
+}
+.leaf { position: relative; min-width: 0; }
+/* A line box is trimmed to its capitals, and the glyph boxes of a very tall last line hang
+   out below it, past the end of the leaf, with no ink in them. They must not make the page
+   scroll: nothing printed lies outside a leaf. */
+.leaf--words { overflow: clip; }
+.leaf--words {
+  grid-area: words;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: var(--pad-y) calc(var(--m) + var(--gut) * 0.55) var(--pad-y) var(--m);
+}
+.leaf--cut {
+  grid-area: cut;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate; /* the picture blends with this ground and nothing else */
+  container-type: size; /* pictures are fitted to the leaf they are on */
+  background: var(--c-bg);
+}
+/* The gutter is printed black with the title up it. With WebGL the block stands on it. */
+.gutter {
+  grid-area: gutter;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--c-fg);
+  color: var(--c-bg);
+}
+/* The spine's text is the page's title a second time, for the eye only: the stylesheet prints
+   it from an attribute, so the page's own text says it once. */
+.gutter::before {
+  content: attr(data-text);
+  writing-mode: vertical-rl;
+  font: 600 var(--t-label) / 1 var(--f-display);
+  font-stretch: 135%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .spread {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--leaf) var(--gut) auto;
+    grid-template-areas: 'cut' 'gutter' 'words';
+  }
+  .leaf--cut { position: relative; height: var(--leaf); }
+  .gutter { position: relative; height: var(--gut); }
+  .gutter::before { writing-mode: horizontal-tb; max-width: calc(100% - 1.5rem); overflow: hidden; font-size: 0.625rem; letter-spacing: 0.1em; }
+  .leaf--words {
+    min-height: calc(var(--leaf) + var(--foot));
+    padding: calc(var(--m) * 0.85 + var(--gut) * 0.45) var(--m) var(--foot);
+  }
+  /* The cover's plate carries the wordmark and stops there, so the labels at its head lie on
+     bare copper and the page's own title starts a quarter of the way down the screen.
+     (3.524 is the wordmark's width over its height.) */
+  .spread[data-page='home'] {
+    --leaf: min(
+      calc((100svh - var(--gut) - var(--foot)) / 2),
+      calc(var(--m) * 0.85 + var(--gut) * 0.45 + min(100vw - 2 * var(--m), 64svh) / 3.524 + var(--fy) + var(--label-h) + 1.75rem)
+    );
+  }
+  /* A poem (and the 404): the sentence is always set to the leaf's full measure, whatever its
+     height, and the picture leaf takes what is left of the screen, never less than 30% of it.
+     The block is as long as the words it prints (press.ts measures it), so on the picture leaf
+     its far end may lie off the top of the screen. */
+  .spread:is([data-page='poem'], [data-page='missing']) { grid-template-rows: minmax(30svh, 1fr) var(--gut) auto; }
+  .spread:is([data-page='poem'], [data-page='missing']) .leaf--cut { height: auto; align-self: stretch; }
+  .spread:is([data-page='poem'], [data-page='missing']) .leaf--words { min-height: 0; }
+}
+
+/* ---- The picture: ink on the page ---------------------------------------------------------- */
+/* The file is one grey channel (mid grey = bare page). Hard light leaves the ground alone at
+   mid grey, burns black where the file is dark and white where it is light. */
+.cut {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: hard-light;
+}
+/* A leaf much wider than it is tall would crop a face: pictures that float free are shown whole.
+   (The leaf is a size container, so this follows the leaf itself, whatever the window is.) */
+@container (min-aspect-ratio: 13/10) {
+  .cut[data-free] { object-fit: contain; }
+}
+/* The labels in the top corners must not lie on a sun or a halo. A picture whose ink does not
+   leave by the top edge is let down until its ink starts under them (--safe), but no further
+   than its foot has room for, unless its foot runs off the leaf anyway (data-deep).
+   --p is the picture's size on the leaf, --it and --ib where its ink starts and ends. */
+.cut[data-safe] {
+  --lh: 100cqh;
+  --lw: 100cqw;
+  --p: max(var(--lw), var(--lh));
+  --safe: calc(var(--fy) + var(--label-h) + 1rem);
+  --off: calc((var(--lh) - var(--p)) * var(--py));
+  --it: calc(var(--off) + var(--y0) * var(--p));
+  --ib: calc(var(--off) + var(--y1) * var(--p));
+  --room: max(0px, calc(var(--lh) - var(--ib)));
+  translate: 0 clamp(0px, calc(var(--safe) - var(--it)), var(--room));
+}
+.cut[data-safe][data-deep] { --room: 100vh; }
+@media (max-aspect-ratio: 11/10) {
+  .cut[data-safe] { --safe: calc(var(--fy) + var(--label-h) + 0.5rem); }
+}
+@container (min-aspect-ratio: 13/10) {
+  .cut[data-safe][data-free] { --p: min(var(--lw), var(--lh)); } /* shown whole: as large as the leaf's short side */
+}
+.leaf--cut[data-turn] { cursor: pointer; }
+/* Until the block has printed it, the picture is a blind impression. */
+html.gl-pending .cut:not(.cut--render), .leaf--cut.is-blind .cut { opacity: 0.2; }
+/* The block can be taken by its foot and pulled over (press.ts). */
+html.gl-on .gutter[data-turn] { cursor: grab; touch-action: none; }
+html.is-grabbing, html.is-grabbing * { cursor: grabbing !important; user-select: none; }
+/* While a page is changing, the labels that are printed with the words (the mark, the pager)
+   are under the block like the words themselves, and come back with the new page. */
+html.is-turning .frame--tl, html.is-turning .frame--bl { z-index: calc(var(--z-gl) - 1); }
+/* A coded swarm is alive on the stage; its printed picture steps back while it is. */
+.leaf--cut.is-live .cut { visibility: hidden; }
+.cut--render { mix-blend-mode: normal; object-fit: contain; padding: calc(var(--m) * 0.5); }
+
+/* ---- The cover and the 404: the block lies on the picture leaf ---------------------------- */
+/* A still of the lying block (a photograph of the live one) holds the place until the real
+   block lies there. It is stretched to the leaf, as the block is. */
+.plate { position: absolute; inset: 0; overflow: clip; user-select: none; }
+.plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+html.gl-on .plate { visibility: hidden; }
+/* What is cut into the plate is the words leaf in reverse: the same boxes, set in the box the
+   leaf's own content has, mirrored across the gutter. The face of the block is a gutter's
+   width nearer the eye than the page, so it is drawn 2% larger about the middle of the
+   window, as the live block is. Ink lies in the cuts; a brick's title is left bare copper. */
+.plate { pointer-events: none; }
+.plate__eye { position: absolute; inset: 0; transform-origin: calc(var(--gut) * -0.5) 50%; scale: 1.02; }
+.plate__cut {
+  position: absolute;
+  inset: var(--pad-y) var(--m) var(--pad-y) calc(var(--m) + var(--gut) * 0.55);
+  display: flex;
+  flex-direction: column;
+  scale: -1 1;
+  color: #291f14;
+}
+.plate__cut .bt { color: inherit; }
+.plate__cut [data-text]::before { content: attr(data-text); }
+.plate__cut .cell { background: #291f14; color: #c27a4c; }
+@media (max-aspect-ratio: 11/10) {
+  .plate__eye { transform-origin: 50% calc(100% + var(--gut) * 0.5); }
+  /* the leaf's content hangs from the gutter upward; the plate carries the wordmark, and the
+     statement and the wall are left to the page */
+  .plate__cut { inset: auto var(--m) calc(var(--m) * 0.85 + var(--gut) * 0.45) var(--m); display: block; scale: 1 -1; }
+  .plate__cut .lede, .plate__cut .wall { display: none; }
+}
+
+/* ---- The frame: four labels in the four corners, above everything ------------------------- */
+/* The two on the picture's side stay with the window; the two on the words' side stay with the
+   page, so that if a words leaf is longer than the screen nothing lies on its text. */
+.frame { position: fixed; z-index: var(--z-frame); display: flex; gap: 6px; }
+.frame--tl, .frame--bl { position: absolute; }
+.label.only-tall { display: none; }
+.frame--tl { left: var(--m); top: var(--fy); }
+.frame--tl[data-on='home'] { display: none; } /* the cover's wordmark is the mark: it is not said twice */
+.frame--tr { right: var(--m); top: var(--fy); }
+.frame--bl { left: var(--m); bottom: var(--fy); }
+.frame--br { right: var(--m); bottom: var(--fy); }
+@media (max-aspect-ratio: 11/10) {
+  /* a tall page can scroll: the frame stays with the page, not the window */
+  .frame { position: absolute; }
+  .label.only-tall { display: inline-flex; }
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  height: var(--label-h);
+  padding: 0 0.9em;
+  background: var(--c-fg);
+  color: var(--c-bg);
+  font: 600 var(--t-label) / 1 var(--f-display);
+  font-stretch: 135%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 var(--c-deep);
+  transition: translate 0.22s var(--e-ui), box-shadow 0.22s var(--e-ui), background-color 0.12s, color 0.12s;
+}
+/* Fall and bite: a label is lifted off the page like a block, and drops back when pressed. */
+a.label:hover, button.label:hover, a.label:focus-visible, button.label:focus-visible {
+  translate: -3px -4px;
+  box-shadow: 3px 4px 0 var(--c-deep);
+  background: var(--c-paper);
+  color: var(--c-fg);
+}
+a.label:active, button.label:active {
+  translate: 0 0;
+  box-shadow: 0 0 0 var(--c-deep);
+  transition-duration: 0.05s;
+}
+.label[aria-current='page'] { background: var(--c-paper); color: var(--c-fg); }
+.label--plain { background: none; color: var(--c-fg); padding-inline: 0.2em; }
+.label--mark { font-weight: 900; font-stretch: 170%; letter-spacing: 0.04em; font-size: 0.8125rem; }
+.label svg { width: 0.95em; height: 0.95em; flex: none; }
+.label__short { display: none; }
+/* Previous and Next name the poem they lead to. The name is shown where the row has room for
+   both names (the page checks, before first paint: see block/[slug].astro); where it has not,
+   the name is still there for a screen reader, out of sight. */
+.label__name { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; font-weight: 900; }
+.has-names .label__name { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
+@media (pointer: coarse) {
+  :root { --label-h: 2.5rem; }
+  .label { padding: 0 1em; }
+}
+/* a narrow page has no room for four labels in a row: the mark is the way home, and the
+   long labels give way to short ones */
+@media (max-width: 560px) {
+  /* One label fits beside the mark, and it is always the other place to go: Colophon on the
+     contents page, Contents everywhere else. */
+  .frame--tr[data-on='home'] [data-home] { display: none; }
+  .frame--tr:not([data-on='home']) a:not([data-home]) { display: none; }
+  .label__long { display: none; }
+  .label__short { display: inline; }
+  .frame--bl .label, .frame--br .label { padding: 0 0.8em; }
+}
+/* a phone: the mark and one label share the top of the screen, with a clear gap between them */
+@media (max-width: 440px) {
+  .label { padding: 0 0.7em; letter-spacing: 0.07em; }
+  .label--mark { font-stretch: 140%; letter-spacing: 0.02em; }
+}
+@media (max-width: 374px) {
+  .label { padding: 0 0.55em; letter-spacing: 0.05em; }
+  .label--mark { font-size: var(--t-label); font-stretch: 130%; }
+}
+@media (max-width: 339px) {
+  .label { padding: 0 0.45em; letter-spacing: 0.03em; }
+  .label--mark { font-stretch: 112%; }
+}
+
+/* ---- Block setting ------------------------------------------------------------------------- */
+/* Every line is set to the same measure. Sizes are fractions of the measure (cqi), widths are
+   values of the font's width axis: both solved at build time from the font's metrics. The
+   measure runs from ink to ink: a line starts its first letter's side bearing to the left
+   (--i), and a full stop or comma at its end hangs outside (by up to --r of the measure). */
+.bt {
+  display: block;
+  container-type: inline-size;
+  font-family: var(--f-display);
+  text-transform: uppercase;
+  line-height: 0.7; /* the font's cap height: each line box is exactly its capitals */
+  color: var(--c-fg);
+}
+.bt__l {
+  display: block;
+  white-space: nowrap;
+  font-size: calc(var(--s) * 100cqi);
+  font-variation-settings: 'wdth' var(--w), 'wght' var(--g);
+  margin-bottom: calc((var(--gap) + var(--d, 0)) * 100cqi);
+}
+.bt__l:last-child { margin-bottom: 0; }
+.bt__t { display: inline-block; margin-left: calc(var(--i, 0) * -100cqi); transform-origin: 0 50%; scale: var(--k, 1) 1; }
+/* A line box is only as tall as its capitals, so the glyph boxes hang out of it. Whatever
+   follows a block has to lie above that overhang, or it could not be clicked. */
+.bt ~ * { position: relative; z-index: 1; }
+/* A word too short to fill the measure is centred between two bars of its own height. */
+.bt__l--c { display: flex; align-items: stretch; gap: calc(var(--pad) * 100cqi); }
+.bt__l--c::before, .bt__l--c::after { content: ''; flex: 1; background: currentColor; }
+.bt__l--c .bt__t { scale: none; margin-right: calc(var(--j, 0) * -100cqi); } /* its box is its ink, so both bars stop the same distance from it */
+
+/* ---- A poem ------------------------------------------------------------------------------- */
+.where {
+  display: flex;
+  gap: 0.9em;
+  align-items: baseline;
+  font: 600 0.8125rem / 1 var(--f-display);
+  font-stretch: 135%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.where b { font-weight: 900; }
+.where { flex-wrap: wrap; row-gap: 0.5rem; }
+.where__by { margin-left: auto; } /* the author, at the far end of the measure */
+@media (max-width: 560px) {
+  .where__by { margin-left: 0; flex-basis: 100%; } /* on a phone, a line of its own under the title */
+}
+/* what the picture is, and whether it is drawn or a swarm */
+.note { margin-top: 0.75rem; max-width: 27em; font-size: 0.9375rem; line-height: 1.36; }
+.note b {
+  margin-right: 0.5em;
+  font: 800 var(--t-label) / 1 var(--f-display);
+  font-stretch: 135%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.poem .bt {
+  /* the block rests on the bottom margin; it shrinks only if the leaf is too short for it */
+  margin-top: auto;
+  /* A full stop that hangs past the measure has the leaf's margin to hang in, up to 8.5% of the
+     measure. A larger one (after a very tall line) takes the rest out of the block's width. */
+  --full: min(100%, calc(108.5% / (1 + var(--r, 0))));
+  width: max(min(var(--full), 21rem), min(var(--full), calc((100svh - 2 * var(--pad-y) - 7rem) * var(--ar))));
+}
+@media (max-aspect-ratio: 11/10) {
+  .poem .bt {
+    margin-top: 0.95rem;
+    /* One measure for every poem. A full stop that hangs past it gets 8 px of the margin; the
+       block gives the rest, so the stop never comes near the edge of the screen. (On a tablet
+       the measure is so wide that a tall block would fill the screen: there it stops at 42%
+       of the screen's height.) */
+    width: min(100%, calc((100% + 8px) / (1 + var(--r, 0))), calc(42svh * var(--ar)));
+  }
+}
+@media (max-aspect-ratio: 11/10) and (min-width: 600px) {
+  .poem .bt, .missing .bt { width: min(100%, calc((100% + 8px) / (1 + var(--r, 0))), calc(27svh * var(--ar))); } /* a tablet: the picture keeps close to half the screen */
+}
+
+/* ---- Home: the wordmark, the statement, the wall ------------------------------------------ */
+/* The wordmark always runs the full measure, the one it shares with the wall. On a short
+   screen the height comes out of the statement, the gaps and the bricks. With no mark above
+   it, the cover's wordmark starts just under the row of labels, so that its mirror image on
+   the plate beside it is clear of the labels in that corner. */
+.wordmark { width: 100%; }
+@media (min-aspect-ratio: 11/10) {
+  .leaf--words.home { padding-block: calc(var(--fy) + var(--label-h) + 0.6rem) calc(var(--fy) + var(--label-h) + var(--m) * 0.3); }
+  .spread[data-page='home'] .plate__cut { top: calc(var(--fy) + var(--label-h) + 0.6rem); bottom: calc(var(--fy) + var(--label-h) + var(--m) * 0.3); }
+}
+.lede {
+  margin-top: min(calc(var(--m) * 0.55), 2.1svh);
+  max-width: 31em;
+  font-size: clamp(1.125rem, 2.6svh, var(--t-lede));
+  line-height: 1.38;
+  text-wrap: balance;
+}
+.wall { margin-top: auto; padding-top: min(calc(var(--m) * 0.7), 2.5svh); }
+.wall__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.7rem;
+  font: 600 var(--t-label) / 1 var(--f-display);
+  font-stretch: 135%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* The wall: 67 bricks of different lengths, every row laid to the same measure. Each brick's
+   length comes from the font's own metrics (--b, in em), not from the text in it, so the wall
+   is laid the same before and after the font arrives. */
+.wall ol {
+  --brick: clamp(20px, calc(4vh - 8.5px), 36px); /* as large as the leaf's height allows */
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(3px, 0.45vh, 4px);
+  font: 800 calc(max(12px, var(--brick) * 0.51) * var(--fit, 1)) / 1 var(--f-display); /* never under 12 px; --fit: see CoverWords.astro */
+  font-stretch: 112%;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+/* A brick stretches to fill its row, but never to twice its length: a last row with one or
+   two bricks stays short, like the last line of a paragraph. */
+.wall li { flex: var(--b) 1 calc(var(--b) * 1em + 1.5em); min-width: 0; max-width: calc((var(--b) * 1em + 1.5em) * 1.9); display: flex; }
+.cell {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  height: var(--brick);
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--c-fg);
+  color: var(--c-bg);
+  box-shadow: 0 0 0 var(--c-deep);
+  transition: translate 0.22s var(--e-ui), box-shadow 0.22s var(--e-ui), background-color 0.12s, color 0.12s;
+}
+a.cell:hover, a.cell:focus-visible {
+  translate: -3px -4px;
+  box-shadow: 3px 4px 0 var(--c-deep);
+  background: var(--c-paper);
+  color: var(--c-fg);
+  position: relative;
+  z-index: 1;
+}
+a.cell:active { translate: 0 0; box-shadow: 0 0 0 var(--c-deep); transition-duration: 0.05s; }
+@media (max-aspect-ratio: 11/10) {
+  .wordmark { width: min(100%, 64svh); }
+  .lede { margin-top: calc(var(--m) * 0.55); font-size: var(--t-lede); }
+  .wall { margin-top: 0; padding-top: calc(var(--m) * 0.7); }
+  .wall ol { --brick: 2.5rem; gap: 5px; font-size: calc(0.875rem * var(--fit, 1)); }
+}
+
+/* ---- Colophon and 404 ---------------------------------------------------------------------- */
+/* The heading across the measure, the text under it in two columns. */
+.colophon .bt { width: 100%; margin-bottom: calc(var(--m) * 0.7); }
+.prose { max-width: 35em; } /* one column at a reading measure: the page scrolls, the picture stays */
+.prose h2 {
+  margin: 0 0 0.5rem;
+  font: 800 0.8125rem / 1.1 var(--f-display);
+  font-stretch: 150%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  break-after: avoid;
+}
+.prose { font-size: var(--t-body); line-height: 1.5; }
+.prose p { margin-bottom: 1.15rem; text-wrap: pretty; }
+.prose a {
+  display: inline-block;
+  padding: 0.12em 0.18em;
+  margin: -0.12em -0.18em;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  transition: background-color 0.12s, color 0.12s;
+}
+.prose a:hover, .prose a:focus-visible { background: var(--c-fg); color: var(--c-bg); text-decoration-color: transparent; }
+/* (On the 404 the block lies down, so the full stop may hang almost to the gutter.) */
+.missing .bt { margin-top: auto; width: min(100%, calc((100% + var(--m) + var(--gut) * 0.4) / (1 + var(--r, 0))), calc((100svh - 2 * var(--pad-y) - 7rem) * var(--ar))); }
+.missing p { margin-top: calc(var(--m) * 0.6); font-size: var(--t-lede); }
+.missing .label { margin-top: 1.1rem; align-self: flex-start; }
+@media (max-aspect-ratio: 11/10) {
+  .missing .bt { margin-top: 0; width: min(100%, calc((100% + 8px) / (1 + var(--r, 0))), calc(42svh * var(--ar))); }
+  .missing p { margin-top: 0.8rem; font-size: 1.0625rem; }
+  .missing .label { margin-top: 0.8rem; }
+}

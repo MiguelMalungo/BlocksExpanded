@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import CoverWords from '../components/CoverWords.astro';
+import Plate from '../components/Plate.astro';
+import { poems } from '../data/poems';
+import { site } from '../data/site';
+import { blockPath, href } from '../lib/paths';
+
+const first = poems[0];
+---
+<Base page="home" spine={`Blocks Redux  ${site.author}`} plate="_wordmark" rest="cut">
+  <!-- Addresses from the earlier editions (#/7 was the seventh poem) still land on their poem. -->
+  <script slot="head" is:inline define:vars={{ slugs: poems.map((p) => p.slug), base: href('block') }}>
+    var m = location.hash.match(/^#\/(\d+)$/);
+    if (m && slugs[m[1] - 1]) location.replace(base + slugs[m[1] - 1] + '/');
+  </script>
+  <section slot="words" class="leaf leaf--words home" data-leaf="words">
+    <CoverWords />
+  </section>
+  <!-- The cover has no picture of its own: the block lies here with its title plate up. -->
+  <section slot="cut" class="leaf leaf--cut" data-leaf="cut" data-turn aria-label="The block">
+    <Plate alt="The block lying on the page: a copper plate screwed to dark wood. The whole of the facing page is engraved in it in reverse: BLOCKS REDUX, the sentence under it and the wall of 67 titles.">
+      <CoverWords plate />
+    </Plate>
+  </section>
+  <a slot="foot" class="frame frame--bl label" href={blockPath(first.slug)}>Begin with {first.title}</a>
+</Base>

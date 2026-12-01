@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import BlockType from '../components/BlockType.astro';
+import Plate from '../components/Plate.astro';
+import type from '../data/type.json';
+import { href } from '../lib/paths';
+---
+<Base page="missing" title="No block here" description="There is no page at this address. The 67 blocks are listed in the contents." spine="Uncut" rest="cut" noindex>
+  <section slot="words" class="leaf leaf--words missing" data-leaf="words">
+    <BlockType block={type.headings.missing} text="This block has not been cut." gap={type.gap} pad={type.catchPad} />
+    <p>There is no page at this address.</p>
+    <a class="label" href={href()}>Back to the contents</a>
+  </section>
+  <section slot="cut" class="leaf leaf--cut" data-leaf="cut" data-turn aria-label="The block">
+    <Plate alt="An uncut block: a blank copper plate screwed to dark wood." />
+  </section>
+</Base>

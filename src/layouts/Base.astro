@@ -1,0 +1,115 @@
+---
+// Every page is a spread: a words leaf, a gutter, a picture leaf, and four labels in the corners.
+import { ClientRouter } from 'astro:transitions';
+import { site } from '../data/site';
+import { href, asset } from '../lib/paths';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/site.css';
+import displayFont from '../assets/fonts/science-gothic-100_900-normal.woff2?url';
+import textFont from '../assets/fonts/zodiak-400-normal.woff2?url';
+
+interface Props {
+  page: 'home' | 'poem' | 'colophon' | 'missing';
+  title?: string;
+  description?: string;
+  image?: string; // file in public/, 1200x630
+  spine: string; // what the block's edge says on this page
+  cut?: string; // the picture on the block's other face
+  plate?: string; // the mask cut into the words plate
+  rest?: 'stand' | 'cut'; // how the block rests here: standing in the gutter, or lying on the picture leaf
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+const { page, title, description = site.description, image = 'og.jpg', spine, cut, plate, rest = 'stand', jsonLd, noindex } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, 67 poems by ${site.author}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(asset(image), Astro.site).href;
+const ld = jsonLd ?? {
+  '@context': 'https://schema.org',
+  '@type': 'Book',
+  name: site.name,
+  alternateName: site.book,
+  author: { '@type': 'Person', name: site.author },
+  inLanguage: 'en',
+  url: site.url,
+  description: site.description,
+};
+const isHome = page === 'home';
+---
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#e2431c" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={asset('favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <link rel="sitemap" href={asset('sitemap-index.xml')} />
+    <meta property="og:type" content={page === 'poem' ? 'article' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <!-- Before first paint: flag JS and motion, and hold the picture as a blind impression only
+         when a block is certainly coming to print it. -->
+    <script is:inline>
+      (function () {
+        var h = document.documentElement.classList;
+        h.add('js');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        h.add('motion');
+        try {
+          if (!window.WebGL2RenderingContext || !document.createElement('canvas').getContext('webgl2')) return;
+        } catch (e) { return; }
+        h.add('gl-pending');
+        setTimeout(function () { h.remove('gl-pending'); }, 4500);
+      })();
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="gl" transition:persist="gl" aria-hidden="true"></div>
+    <div id="ghost" transition:persist="ghost" aria-hidden="true"></div>
+    <header>
+      <a class="frame frame--tl label label--mark" href={href()} aria-label="BLOCKS REDUX, contents" data-on={page}>Blocks Redux</a>
+      <nav class="frame frame--tr" aria-label="Site" data-on={page}>
+        <a class="label" href={href()} aria-current={isHome ? 'page' : undefined} data-home>Contents</a>
+        <a class="label" href={href('colophon')} aria-current={page === 'colophon' ? 'page' : undefined}>Colophon</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1" class="spread" data-page={page} data-spine={spine} data-cut={cut} data-plate={plate} data-rest={rest}>
+      <slot name="words" />
+      <div class="gutter" data-turn aria-hidden="true" data-text={spine}></div>
+      <slot name="cut" />
+    </main>
+    <footer>
+      <slot name="foot" />
+      <div class="frame frame--br">
+        <button class="label" type="button" data-turn-button hidden aria-label="Turn the block"><span class="label__long">Turn the block</span><span class="label__short">Turn</span></button>
+      </div>
+    </footer>
+    <script>
+      import { start } from '../engine/astro';
+      import { setupMotion } from '../motion/setup';
+      start(setupMotion);
+    </script>
+  </body>
+</html>

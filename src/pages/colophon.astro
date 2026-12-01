@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import BlockType from '../components/BlockType.astro';
+import { site } from '../data/site';
+import type from '../data/type.json';
+import { asset } from '../lib/paths';
+
+// "published in 2021 by …", from whatever the author has filled in (site.ts)
+const { year, publisher } = site.edition;
+const published = year && publisher ? `published in ${year} by ${publisher}` : year ? `published in ${year}` : publisher ? `published by ${publisher}` : '';
+---
+<Base
+  page="colophon"
+  title="Colophon"
+  description="How BLOCKS REDUX is made: 67 poems cut down to one sentence each, six drawn pictures, sixty-one coded swarms, one copper block, and the type."
+  spine="Colophon"
+  plate="_colophon"
+>
+  <section slot="words" class="leaf leaf--words colophon" data-leaf="words">
+    <BlockType block={type.headings.colophon} text="How this book is printed" gap={type.gap} pad={type.catchPad} />
+    <div class="prose">
+      <section>
+        <h2>The book</h2>
+        <p>
+          BLOCKS is a book of 67 poems by {site.author}{published && <Fragment>, {published}</Fragment>}. Each poem has one word for a title and is built as a block: a few short lines in capitals. BLOCKS REDUX is that book reduced.
+          {site.edition.url && <Fragment> <a href={site.edition.url}>Where to find the book</a>.</Fragment>}
+        </p>
+      </section>
+      <section>
+        <h2>The sentences</h2>
+        <p>Every poem was cut down to one sentence that keeps its idea. The author read and approved all 67. The poems themselves stay in the book.</p>
+      </section>
+      <section>
+        <h2>The pictures</h2>
+        <p>No picture is used twice. Six are drawn: four portraits and two scenes, made with an AI image generator from the author’s own references and chosen by the author. The other sixty-one are swarms of ink particles, coded for this edition: forms in three dimensions that the block presses flat into a print.</p>
+      </section>
+      <section>
+        <h2>The block</h2>
+        <p>One object carries the site: a dark wooden core, a copper plate screwed to each face, a label let into its edge. One plate holds the words in reverse and the other the picture in reverse, because a block prints its mirror image. It was modelled in Blender by a script and stands on the page in Three.js. Take it by its foot, in the gutter, and it can be pulled over onto either page.</p>
+      </section>
+      <section>
+        <h2>The type</h2>
+        <p>The words are set in Science Gothic, a square gothic whose width runs from very narrow to very wide. Each sentence is broken into lines by hand and every line is set to the same measure. This text is Zodiak.</p>
+      </section>
+      <section>
+        <h2>Made by</h2>
+        <p>
+          Poems © {site.author}. {site.about && <Fragment>{site.about} </Fragment>}{site.authorUrl && <Fragment><a href={site.authorUrl}>More about the author</a>. </Fragment>}Site and one-sentence versions made with Claude.
+        </p>
+      </section>
+    </div>
+  </section>
+  <section slot="cut" class="leaf leaf--cut" data-leaf="cut" data-turn aria-label="Picture">
+    <img class="cut cut--render" src={asset('renders/parts-800.webp')} srcset={`${asset('renders/parts-800.webp')} 800w, ${asset('renders/parts.webp')} 1337w`} sizes="(max-aspect-ratio: 11/10) 90vw, 46vw" width="1337" height="1276" fetchpriority="high" alt="The block taken apart: a copper plate engraved with a portrait in reverse, a dark wooden core, a second copper plate and twelve brass screws." decoding="async" />
+  </section>
+  <div slot="foot" class="frame frame--bl">
+    <a class="label" href={site.repo} aria-label="Source on GitHub"><span class="label__long">Source on GitHub</span><span class="label__short">Source</span></a>
+  </div>
+</Base>

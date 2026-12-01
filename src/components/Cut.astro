@@ -1,0 +1,27 @@
+---
+// The picture leaf: ink on the page. The image is the LCP element, so it is plain HTML.
+import { asset } from '../lib/paths';
+import { cutAlt, cutFree, cutPosition, cutSafe } from '../data/site';
+interface Props { name: string }
+const { name } = Astro.props;
+const src = (s: number) => asset(`cuts/${name}-${s}.webp`);
+const safe = cutSafe(name);
+---
+<section class="leaf leaf--cut" data-leaf="cut" data-turn aria-label="Picture">
+  <img
+    class="cut"
+    data-cut={name}
+    data-free={cutFree(name) ? '' : undefined}
+    data-safe={safe ? '' : undefined}
+    data-deep={safe?.deep ? '' : undefined}
+    src={src(1024)}
+    srcset={`${src(640)} 640w, ${src(1024)} 1024w, ${src(1600)} 1600w`}
+    sizes="(max-aspect-ratio: 11/10) 30vh, 100vh"
+    width="1024"
+    height="1024"
+    alt={cutAlt[name]}
+    style={`object-position:${cutPosition(name)}${safe ? `;--y0:${safe.y0};--y1:${safe.y1};--py:${safe.py}` : ''}`}
+    fetchpriority="high"
+    decoding="async"
+  />
+</section>

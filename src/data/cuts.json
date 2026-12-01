@@ -1,0 +1,1738 @@
+{
+ "boy-dark": {
+  "paper": [
+   224,
+   70,
+   22
+  ],
+  "box": [
+   0.054,
+   0.079,
+   0.945,
+   0.96
+  ],
+  "focus": [
+   0.498,
+   0.251
+  ],
+  "ink": 0.1999,
+  "white": 0.0761,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "cats-leap": {
+  "paper": [
+   214,
+   69,
+   22
+  ],
+  "box": [
+   0,
+   0,
+   0.998,
+   0.999
+  ],
+  "focus": [
+   0,
+   0.893
+  ],
+  "ink": 0.2613,
+  "white": 0.0216,
+  "touches": {
+   "top": false,
+   "bottom": true,
+   "left": true,
+   "right": false
+  }
+ },
+ "elder-frost": {
+  "paper": [
+   222,
+   68,
+   20
+  ],
+  "box": [
+   0.059,
+   0.058,
+   0.938,
+   0.967
+  ],
+  "focus": [
+   0.488,
+   0.512
+  ],
+  "ink": 0.1979,
+  "white": 0.0796,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "elder-halo": {
+  "paper": [
+   226,
+   69,
+   22
+  ],
+  "box": [
+   0.032,
+   0.011,
+   0.967,
+   0.983
+  ],
+  "focus": [
+   0.491,
+   0.591
+  ],
+  "ink": 0.1938,
+  "white": 0.0704,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "elder-sun": {
+  "paper": [
+   221,
+   69,
+   25
+  ],
+  "box": [
+   0.087,
+   0.029,
+   0.909,
+   0.983
+  ],
+  "focus": [
+   0.501,
+   0.42
+  ],
+  "ink": 0.2181,
+  "white": 0.0667,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "woman-reach": {
+  "paper": [
+   231,
+   69,
+   23
+  ],
+  "box": [
+   0,
+   0.064,
+   0.999,
+   0.999
+  ],
+  "focus": [
+   0.529,
+   0.281
+  ],
+  "ink": 0.38,
+  "white": 0.1946,
+  "touches": {
+   "top": false,
+   "bottom": true,
+   "left": true,
+   "right": true
+  }
+ },
+ "swarm-road": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0314,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-freedom": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0209,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-change": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.048,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-unexpected": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0575,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-people": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.06,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-rest": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0516,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-illusion": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0549,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-actor": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.1172,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-light": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.058,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-king": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.063,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-woman": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0497,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-heresy": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0454,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-winds": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0706,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-thinking": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0681,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-surf": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0459,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-maps": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0285,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-autobiography": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0505,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-better": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0537,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-forces": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0452,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-muse": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0337,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-channel": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0623,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-part": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0746,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-beauty": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0646,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-faith": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.027,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-merge": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0477,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-fate": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0613,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-leaves": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0482,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-real": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.038,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-avatar": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.073,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-vagabond": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0257,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-void": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0724,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-altruisms": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0448,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-artist": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0566,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-clouds": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0525,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-unhide": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.089,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-sun": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.075,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-puzzle": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0305,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-depths": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0381,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-art": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0702,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-second": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0598,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-moment": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0439,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-measure": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0361,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-empire": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0735,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-patience": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0602,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-ecstatic": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0601,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-vibrating": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0828,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-river": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0442,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-sail": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0585,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-actions": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0579,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-sprout": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0397,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-prism": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0361,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-ego": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0431,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-story": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0455,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-coin": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0379,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-search": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0401,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-garden": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.048,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-dreaming": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0716,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-moon": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0369,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-love": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0557,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-source": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0593,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ },
+ "swarm-palette": {
+  "swarm": true,
+  "paper": [
+   226,
+   67,
+   28
+  ],
+  "box": [
+   0.16,
+   0.16,
+   0.84,
+   0.84
+  ],
+  "focus": [
+   0.5,
+   0.5
+  ],
+  "ink": 0.0448,
+  "white": 0,
+  "touches": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  }
+ }
+}

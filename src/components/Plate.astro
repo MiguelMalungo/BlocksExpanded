@@ -1,0 +1,26 @@
+---
+// The block lying on the picture leaf with a plate up: the cover and the 404. This is a still
+// of it, photographed from the live block (tools/build-plate.mjs) so the two agree. It holds the
+// place until the block arrives, and stands in for it where there is no WebGL. What is cut into
+// the plate is passed in as its children: real type, set in reverse by the stylesheet like the
+// engraving it stands for, and hidden from screen readers (the picture's description says it).
+import sizes from '../data/plate.json';
+import { asset } from '../lib/paths';
+
+interface Props { alt: string }
+const { alt } = Astro.props;
+const file = (name: string) => asset(`renders/plate-${name}.webp`);
+---
+<div class="plate">
+  <picture>
+    <source media="(max-aspect-ratio: 11/10)" srcset={file('tall')} width={sizes.tall.w} height={sizes.tall.h} />
+    <source media="(max-aspect-ratio: 145/100)" srcset={file('desk-narrow')} width={sizes['desk-narrow'].w} height={sizes['desk-narrow'].h} />
+    <source media="(min-aspect-ratio: 2/1)" srcset={file('desk-wide')} width={sizes['desk-wide'].w} height={sizes['desk-wide'].h} />
+    <img src={file('desk')} width={sizes.desk.w} height={sizes.desk.h} alt={alt} fetchpriority="high" decoding="async" />
+  </picture>
+  {Astro.slots.has('default') && (
+    <div class="plate__eye" aria-hidden="true">
+      <div class="plate__cut"><slot /></div>
+    </div>
+  )}
+</div>

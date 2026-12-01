@@ -1,0 +1,37 @@
+{
+  "name": "blocks-redux",
+  "type": "module",
+  "version": "3.0.0",
+  "private": true,
+  "description": "BLOCKS REDUX: the 67 poems of BLOCKS by Miguel Ferraz Guedes, one sentence each, every page a spread printed by an engraved block.",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "type": "node tools/build-type.mjs",
+    "og": "node tools/build-type.mjs --og",
+    "cuts": "python3 tools/build-cuts.py",
+    "swarms": "node tools/build-swarms.mjs",
+    "plate": "node tools/build-plate.mjs",
+    "deps": "rm -rf node_modules .deps.nosync && npm ci && mkdir .deps.nosync && mv node_modules .deps.nosync/node_modules && ln -s .deps.nosync/node_modules node_modules"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "7.4.1",
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/three": "^0.187.0",
+    "axe-core": "^4.14.1",
+    "fontkit": "^3.0.0",
+    "playwright": "^1.65.1",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  }
+}

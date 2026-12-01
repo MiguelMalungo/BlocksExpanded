@@ -1,0 +1,72 @@
+---
+// What the cover's words leaf prints: the wordmark, the statement and the wall of 67 titles.
+// It is set twice. Once on the words leaf, as the page's real heading, text and links; and once,
+// with `plate`, on the still of the block's plate: the same boxes with nothing to click and
+// nothing for a screen reader, mirrored there by the stylesheet, the way the engraving is.
+// On the plate the statement and the titles are not written into the page a second time: each
+// box carries its words in `data-text` and the stylesheet prints them from there.
+import BlockType from './BlockType.astro';
+import { poems } from '../data/poems';
+import { site } from '../data/site';
+import type from '../data/type.json';
+import { blockPath } from '../lib/paths';
+
+interface Props { plate?: boolean }
+const { plate = false } = Astro.props;
+const bricks = type.bricks as Record<string, number>;
+const pad2 = (n: number) => String(n).padStart(2, '0');
+const Wall = plate ? 'div' : 'nav';
+
+// A wall never ends on one lone brick. If the last row would be less than three quarters full,
+// the titles are set a few per cent smaller or larger (--fit) until it is, and then that row is
+// stretched to the measure like the others. Worked out from the bricks' own lengths by a script
+// in the page, before the first paint; the plate's copy of the wall follows.
+const fitWall = `
+    (function () {
+      function fit() {
+        var main = document.getElementById('main'), ol = document.querySelector('.leaf--words .wall ol');
+        if (!main || !ol) return;
+        main.style.removeProperty('--fit');
+        var cs = getComputedStyle(ol), size = parseFloat(cs.fontSize), gap = parseFloat(cs.columnGap) || 4, measure = ol.clientWidth;
+        var bricks = [].map.call(ol.children, function (li) { return parseFloat(li.style.getPropertyValue('--b')) + 1.5; });
+        function rows(f) { // with the titles at f px: how many rows, and how full the last one is
+          var x = 0, n = 0, count = 1;
+          for (var i = 0; i < bricks.length; i++) {
+            var w = bricks[i] * f;
+            if (n && x + gap + w > measure + 0.01) { x = w; n = 1; count++; } else { x += (n ? gap : 0) + w; n++; }
+          }
+          return [count, x / measure];
+        }
+        var now = rows(size);
+        if (now[1] >= 0.7) return;
+        // a little smaller first (the lone brick moves up a row), never under 12 px, never a row more
+        var tries = [0.99, 0.98, 0.97, 0.96, 0.95, 0.94, 0.93, 0.92, 1.01, 1.02, 1.03, 1.04, 1.05, 1.06], best = null;
+        for (var t = 0; t < tries.length; t++) {
+          if (size * tries[t] < 12) continue;
+          var r = rows(size * tries[t]);
+          if (r[0] > now[0]) continue;
+          if (r[1] >= 0.7) { main.style.setProperty('--fit', tries[t]); return; }
+          if (!best || r[1] > best[1]) best = [tries[t], r[1]];
+        }
+        if (best && best[1] > now[1]) main.style.setProperty('--fit', best[0]);
+      }
+      fit();
+      if (!window.__wallFit) { window.__wallFit = true; addEventListener('resize', fit); }
+    })();
+`;
+---
+<BlockType block={type.headings.wordmark} text="Blocks Redux" tag={plate ? 'div' : 'h1'} class="wordmark" gap={type.gap} pad={type.catchPad} silent={plate} />
+{plate ? <p class="lede" data-text={site.statement}></p> : <p class="lede">{site.statement}</p>}
+<Wall class="wall" aria-label={plate ? undefined : 'Contents'}>
+  {plate
+    ? <p class="wall__head"><span data-text="Contents"></span><span data-text="67 blocks"></span></p>
+    : <p class="wall__head"><span>Contents</span><span>67 blocks</span></p>}
+  <ol>
+    {poems.map((p) => (
+      <li style={`--b:${bricks[p.slug]}`}>{plate
+        ? <span class="cell" data-text={p.title}></span>
+        : <a class="cell" href={blockPath(p.slug)} data-cut={p.cut} aria-label={`${pad2(p.n)}, ${p.title}`}>{p.title}</a>}</li>
+    ))}
+  </ol>
+</Wall>
+{!plate && <script is:inline data-astro-rerun set:html={fitWall} />}

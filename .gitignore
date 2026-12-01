@@ -1,2 +1,43 @@
+# build output (the .nosync name keeps iCloud away from it)
+dist/
+dist.nosync/
+# generated types
+.astro/
+
+# dependencies: installed in .deps.nosync/ (iCloud leaves .nosync names alone) and linked as node_modules
+node_modules
+.deps.nosync/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
 .DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# QA output
+.shots/
+.taste-skill/
+# lab
+_lab/
+.proofs/
 *.log
+.shots-dev/
+.dist-pages/
+.shots2/
+# raw Blender renders (finish_renders.py turns them into the files the site uses)
+blender/renders/
+# the Blender scene is written by blender/build_block.py; Blender records local paths and window
+# state inside it, so it stays out of the repository
+blender/*.blend
+blender/*.blend1

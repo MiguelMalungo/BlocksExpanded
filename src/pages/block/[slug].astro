@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlockType from '../../components/BlockType.astro';
+import Cut from '../../components/Cut.astro';
+import { poems, type Poem } from '../../data/poems';
+import { cutNote, site } from '../../data/site';
+import type from '../../data/type.json';
+import { blockPath } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return poems.map((poem) => ({ params: { slug: poem.slug }, props: { poem } }));
+}
+interface Props { poem: Poem }
+const { poem } = Astro.props;
+const blocks = type.blocks as Record<string, any>;
+const prev = poems[(poem.n - 2 + poems.length) % poems.length];
+const next = poems[poem.n % poems.length];
+const pad2 = (n: number) => String(n).padStart(2, '0');
+const note = cutNote(poem.cut);
+const description = `${poem.sentence} Block ${poem.n} of ${site.count} in BLOCKS REDUX, poems by ${site.author}.`;
+// Previous and Next carry the neighbouring titles only if the whole row then stays inside the
+// words leaf's measure (wide) or clear of the Turn button (tall). Checked in the page, before
+// the first paint, and again when the window or the font changes.
+const fitPager = `
+  (function () {
+    function fit() {
+      var nav = document.querySelector('.frame--bl[data-pager]'), leaf = document.querySelector('#main .leaf--words');
+      if (!nav || !leaf) return;
+      nav.classList.add('has-names');
+      var pad = parseFloat(getComputedStyle(leaf).paddingRight);
+      var tall = matchMedia('(max-aspect-ratio: 11/10)').matches;
+      var limit = tall ? innerWidth - pad - (innerWidth > 560 ? 236 : 84) : leaf.getBoundingClientRect().right - pad;
+      if (nav.getBoundingClientRect().right > limit) nav.classList.remove('has-names');
+    }
+    fit();
+    if (!window.__pagerFit) { window.__pagerFit = true; addEventListener('resize', fit); }
+    if (document.fonts) document.fonts.ready.then(fit);
+  })();
+`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: poem.title,
+  text: poem.sentence,
+  position: poem.n,
+  inLanguage: 'en',
+  author: { '@type': 'Person', name: site.author },
+  isPartOf: { '@type': 'Book', name: site.book, url: site.url },
+};
+---
+<Base
+  page="poem"
+  title={`${poem.title}, block ${poem.n} of ${site.count}`}
+  description={description}
+  image={`og/${poem.slug}.jpg`}
+  spine={`${pad2(poem.n)}  ${poem.title}`}
+  cut={poem.cut}
+  plate={poem.slug}
+  jsonLd={jsonLd}
+>
+  <section slot="words" class="leaf leaf--words poem" data-leaf="words">
+    <p class="where"><b>{pad2(poem.n)}</b><span>{poem.title}</span><span class="where__by">{site.author}</span></p>
+    <p class="note"><b>{note.kind}</b> {note.text}</p>
+    <BlockType block={blocks[poem.slug]} text={poem.sentence} gap={type.gap} pad={type.catchPad} />
+  </section>
+  <Cut slot="cut" name={poem.cut} />
+  <nav slot="foot" class="frame frame--bl" aria-label="Poems" data-pager>
+    <a class="label" href={blockPath(prev.slug)} rel="prev" data-nav="prev"><span class="label__long">Previous</span><span class="label__short">Prev</span>{' '}<span class="label__name">{prev.title}</span></a>
+    <span class="label label--plain"><span aria-hidden="true">{pad2(poem.n)} / {site.count}</span><span class="sr-only">Block {poem.n} of {site.count}</span></span>
+    <a class="label" href={blockPath(next.slug)} rel="next" data-nav="next">Next{' '}<span class="label__name">{next.title}</span></a>
+  </nav>
+  <script slot="foot" is:inline data-astro-rerun set:html={fitPager} />
+</Base>

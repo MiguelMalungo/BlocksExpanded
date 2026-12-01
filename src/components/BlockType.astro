@@ -1,0 +1,29 @@
+---
+// A sentence or a heading set as a block: real text, every line to the same measure.
+// `block` comes from src/data/type.json (tools/build-type.mjs). `text` is the same words in
+// reading case, so a screen reader hears a sentence, not capitals.
+// A line: k is b (heavy), s (between) or c (catchword); s its size, i how far it starts left of
+// the measure, a its advance, j a catchword's last side bearing: all as fractions of the measure.
+interface Line { t: string; k: string; w: number; g: number; s: number; d?: number; i?: number; a?: number; j?: number }
+// r: how far punctuation hanging at the end of a line runs past the measure
+// silent: a second, decorative setting of words the page already says (the still of a plate).
+// Its lines carry their words in data-text and the stylesheet prints them, so the page's own
+// text holds them once.
+interface Props { block: { ar: number; r?: number; lines: Line[] }; text?: string; tag?: 'h1' | 'h2' | 'p' | 'div'; class?: string; gap: number; pad: number; silent?: boolean }
+const { block, text, tag: Tag = 'h1', class: cls = '', gap, pad, silent = false } = Astro.props;
+const words = (text ?? block.lines.map((l) => l.t).join(' ')).split(' ');
+let at = 0;
+const lines = block.lines.map((l) => {
+  const n = l.t.split(' ').length;
+  const t = words.slice(at, at + n).join(' ');
+  at += n;
+  return { ...l, text: t };
+});
+---
+<Tag class:list={['bt', cls]} style={`--ar:${block.ar};--gap:${gap};--pad:${pad}${block.r ? `;--r:${block.r}` : ''}`} data-block data-over={block.r}>
+  {lines.map((l, i) => (
+    <Fragment>
+      <span class:list={['bt__l', l.k === 'c' && 'bt__l--c']} style={`--s:${l.s};--w:${l.w};--g:${l.g}${l.d ? `;--d:${l.d}` : ''}${l.i ? `;--i:${l.i}` : ''}${l.a ? `;--a:${l.a}` : ''}${l.j ? `;--j:${l.j}` : ''}`}>{silent ? <span class="bt__t" data-text={l.text}></span> : <span class="bt__t">{l.text}</span>}</span>{i < lines.length - 1 ? ' ' : ''}
+    </Fragment>
+  ))}
+</Tag>
